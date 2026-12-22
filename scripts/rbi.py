@@ -549,6 +549,7 @@ def build_dashboard():
             if matches:
                 archived[bank] = max(matches, key=lambda c: c["checked"])
         data["daily"]["archive"] = archived
+    data["market"] = rjson(P("data", "daily", "market.json"), {})
     data["reports"] = []
     for report in sorted(Path(P("data", "runs")).glob("*-weekly/report.md"), reverse=True):
         snapshot = report.with_name("snapshot.json")
@@ -623,6 +624,7 @@ def main():
     ap.add_argument("--no-git", action="store_true")
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("daily", help="Собрать предварительные открытые данные без Claude и Git")
+    sp.add_parser("market", help="Сверить реестр и публичные страницы банков")
     s = sp.add_parser("start"); s.add_argument("--task", required=True, choices=["weekly", "monitoring", "manual"])
     s = sp.add_parser("commit"); s.add_argument("--run", required=True)
     s = sp.add_parser("fail"); s.add_argument("--run", required=True); s.add_argument("--reason", required=True)
@@ -631,6 +633,11 @@ def main():
     s = sp.add_parser("set-url"); s.add_argument("url")
     sp.add_parser("status")
     a = ap.parse_args()
+    if a.cmd == "market":
+        sys.path.insert(0, ROOT)
+        from collectors.market import run
+        run(ROOT, now().date().isoformat())
+        return
     if a.cmd == "daily":
         sys.path.insert(0, ROOT)
         from collectors.daily import run

@@ -1,0 +1,753 @@
+{
+ "day": "2026-12-23",
+ "registry": "https://www.gov.kz/org/ardfm/financial-organizations/24?lang=ru",
+ "registry_checked": "2026-12-23",
+ "categories": [
+  "Ипотека",
+  "Автокредиты",
+  "Лизинг",
+  "Эквайринг",
+  "Гарантии",
+  "Зарплатные проекты",
+  "РКО",
+  "Депозиты",
+  "Карты",
+  "Цифровые сервисы",
+  "Кредиты МСБ",
+  "Потребкредиты"
+ ],
+ "banks": [
+  {
+   "name": "ADCB Kazakhstan",
+   "url": "https://www.adcb.com/ru/kazakhstan/business/",
+   "legal": "АО \"Abu Dhabi Commercial Bank (Kazakhstan)\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Alatau City Bank",
+   "url": "https://alataucitybank.kz/ru",
+   "legal": "АО \"Alatau City Bank\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Депозиты": {
+     "title": "Депозиты",
+     "url": "https://alataucitybank.kz/ru/deposits"
+    },
+    "Карты": {
+     "title": "Карты",
+     "url": "https://alataucitybank.kz/ru/cards"
+    },
+    "Зарплатные проекты": {
+     "title": "Зарплатный проект",
+     "url": "https://alataucitybank.kz/business/ru/salary-project"
+    },
+    "Ипотека": {
+     "title": "Онлайн ипотека",
+     "url": "https://alataucitybank.kz/ru/mortgage",
+     "rates": [
+      "ГЭСВ 0 %",
+      "ГЭСВ от 0,1% до 17,8%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Отделения": {
+     "title": "Отделения",
+     "url": "https://alataucitybank.kz/ru/offices"
+    },
+    "Новости": {
+     "title": "Новости",
+     "url": "https://alataucitybank.kz/ru/articles/all"
+    },
+    "Кредиты МСБ": {
+     "title": "Кредиты",
+     "url": "https://alataucitybank.kz/business/ru/credits"
+    },
+    "Тарифы": {
+     "title": "Тарифы",
+     "url": "https://alataucitybank.kz/business/ru/tanda"
+    },
+    "Эквайринг": {
+     "title": "Эквайринг",
+     "url": "https://alataucitybank.kz/business/ru/tole"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Altyn Bank",
+   "url": "https://altynbank.kz/ru",
+   "legal": "АО \"Altyn Bank\" (ДБ China Citic Bank Corporation Limited)",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Bereke Bank",
+   "url": "https://berekebank.kz/ru",
+   "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
+   "checked": "2026-12-23",
+   "links": {
+    "Ипотека": {
+     "title": "Ипотека",
+     "url": "https://berekebank.kz/ru/personal/credits/ipoteka"
+    },
+    "Потребкредиты": {
+     "title": "Кредит без залога",
+     "url": "https://berekebank.kz/ru/personal/credits/onlinecredit",
+     "rates": [
+      "ГЭСВ от 33,80% до 45,80%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Карты": {
+     "title": "Карта рассрочки Alğa",
+     "url": "https://berekebank.kz/ru/personal/alga"
+    },
+    "Автокредиты": {
+     "title": "Рефинансирование автокредита",
+     "url": "https://berekebank.kz/ru/personal/credits/ref_auto",
+     "rates": [
+      "ГЭСВ от 26,49% до 28,49%",
+      "ГЭСВ от 29,94% до 32,51%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Зарплатные проекты": {
+     "title": "Зарплатный проект",
+     "url": "https://berekebank.kz/ru/personal/salary"
+    },
+    "Депозиты": {
+     "title": "Депозиты",
+     "url": "https://berekebank.kz/ru/personal/deposits",
+     "rates": [
+      "ГЭСВ - 17,00%",
+      "ГЭСВ - 15,40%",
+      "ГЭСВ – 11,90%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "РКО": {
+     "title": "Онлайн открытие счета для ТОО",
+     "url": "https://berekebank.kz/ru/small_business/open_account/open_account_too"
+    },
+    "Тарифы": {
+     "title": "Тарифные планы",
+     "url": "https://berekebank.kz/ru/small_business/package_offers"
+    },
+    "Гарантии": {
+     "title": "Банковские гарантии",
+     "url": "https://berekebank.kz/ru/small_business/garantii"
+    },
+    "Кредиты МСБ": {
+     "title": "Кредиты",
+     "url": "https://berekebank.kz/ru/small_business/credits"
+    },
+    "Эквайринг": {
+     "title": "Интернет-эквайринг",
+     "url": "https://berekebank.kz/ru/small_business/acquiring"
+    },
+    "Новости": {
+     "title": "Пресс-центр",
+     "url": "https://berekebank.kz/ru/about/press_center"
+    },
+    "Отделения": {
+     "title": "Отделения и банкоматы",
+     "url": "https://berekebank.kz/ru/offices"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "ForteBank",
+   "url": "https://bank.forte.kz/ru",
+   "legal": "АО \"ForteBank\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Карты": {
+     "title": "Карты Карты",
+     "url": "https://bank.forte.kz/ru/cards"
+    },
+    "Депозиты": {
+     "title": "Депозиты Депозиты",
+     "url": "https://bank.forte.kz/ru/deposits"
+    },
+    "Зарплатные проекты": {
+     "title": "Зарплатный проект Зарплатный проект",
+     "url": "https://bank.forte.kz/ru/salary-project"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Home Credit Bank",
+   "url": "https://home.kz/ru",
+   "legal": "АО \"Home Credit Bank\" (Дочерний банк АО \"ForteBank\")",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "KMF Банк",
+   "url": "https://kmf.kz/",
+   "legal": "АО \"KMF Банк\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Депозиты": {
+     "title": "Депозиттер",
+     "url": "https://kmf.kz/kz/business/depozity/",
+     "rates": [
+      "ЖТСМ 18,17%",
+      "ЖТСМ 17,59%",
+      "ЖТСМ 15,28%",
+      "ЖТСМ 17,7%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Кредиты МСБ": {
+     "title": "Кредиттер",
+     "url": "https://kmf.kz/kz/business/credits/",
+     "rates": [
+      "ЖТСМ 18,17%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Цифровые сервисы": {
+     "title": "Интернет-банк",
+     "url": "https://kmf.kz/kz/business/internet-bank/"
+    },
+    "Тарифы": {
+     "title": "Құжаттар мен тарифтер",
+     "url": "https://kmf.kz/kz/importantclients/dokumenty-i-tarify-business/"
+    },
+    "Карты": {
+     "title": "Төлем карталары",
+     "url": "https://kmf.kz/kz/private/platezhnye-karty/"
+    },
+    "Новости": {
+     "title": "Жаңалықтар",
+     "url": "https://kmf.kz/kz/news"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Kaspi Bank",
+   "url": "https://guide.kaspi.kz/client/ru",
+   "legal": "АО \"Kaspi Bank\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Цифровые сервисы": {
+     "title": "Мобильное приложение",
+     "url": "https://guide.kaspi.kz/client/ru/app"
+    },
+    "Депозиты": {
+     "title": "Kaspi Депозит",
+     "url": "https://guide.kaspi.kz/client/ru/deposit"
+    },
+    "Потребкредиты": {
+     "title": "Кредит Наличными",
+     "url": "https://guide.kaspi.kz/client/ru/cash_credit"
+    },
+    "Автокредиты": {
+     "title": "Автокредит на Kolesa.kz",
+     "url": "https://guide.kaspi.kz/client/ru/auto_credit"
+    },
+    "Кредиты МСБ": {
+     "title": "Кредит для ИП",
+     "url": "https://guide.kaspi.kz/client/ru/credit_entrepreneurs"
+    },
+    "Отделения": {
+     "title": "Kaspi Банкоматы",
+     "url": "https://guide.kaspi.kz/client/ru/atm"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Bank RBK",
+   "url": "https://bankrbk.kz/ru",
+   "legal": "АО \"Банк \"Bank RBK\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Карты": {
+     "title": "Открыть карту",
+     "url": "https://bankrbk.kz/ru/individuals/card/cards"
+    },
+    "Депозиты": {
+     "title": "Подробнее",
+     "url": "https://bankrbk.kz/ru/individuals/deposits/depozit-grand",
+     "rates": [
+      "ГЭСВ 18.60%"
+     ],
+     "checked": "2026-12-23"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Банк ЦентрКредит",
+   "url": "https://www.bcc.kz/",
+   "legal": "АО \"Банк ЦентрКредит\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "KZI Bank",
+   "url": "https://www.kzibank.kz/ru",
+   "legal": "АО \"ДОЧЕРНИЙ БАНК \"КАЗАХСТАН-ЗИРААТ ИНТЕРНЕШНЛ БАНК\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Евразийский банк",
+   "url": "https://eubank.kz/",
+   "legal": "АО \"Евразийский банк\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Отбасы банк",
+   "url": "https://hcsbk.kz/ru/",
+   "legal": "АО \"Жилищный строительный сберегательный банк \"Отбасы банк\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Исламский банк ADCB",
+   "url": "https://www.adcb.com/ru/kazakhstan/business/about-us/default.aspx",
+   "legal": "АО \"Исламский Банк \"ADCB\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Заман-Банк",
+   "url": "https://zamanbank.kz/",
+   "legal": "АО \"Исламский банк \"Заман-Банк\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Депозиты": {
+     "title": "Депозиттер",
+     "url": "https://zamanbank.kz/personal/agentskij-depozit-vakala-zaman"
+    },
+    "Карты": {
+     "title": "Карталар",
+     "url": "https://zamanbank.kz/personal/pervaya-islamskaya-cifrovaya-karta"
+    },
+    "Новости": {
+     "title": "Жаңалықтар",
+     "url": "https://zamanbank.kz/news"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "BNK Commercial Bank",
+   "url": "https://eq.bnkcommercialbank.kz/landing",
+   "legal": "АО \"Коммерческий Банк БиЭнКей\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Halyk Bank",
+   "url": "https://halykbank.kz/ru",
+   "legal": "АО \"Народный Банк Казахстана\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Карты": {
+     "title": "Банк на карте",
+     "url": "https://halykbank.kz/map/atm"
+    },
+    "Потребкредиты": {
+     "title": "До 9 500 000 ₸ кредит без залога",
+     "url": "https://halykbank.kz/credit/bez-zaloga",
+     "rates": [
+      "ГЭСВ от 28,70% до 45,89%",
+      "ГЭСВ 0 %"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Ипотека": {
+     "title": "Ипотека",
+     "url": "https://halykbank.kz/credits/ipoteka",
+     "rates": [
+      "ГЭСВ от 7,24%",
+      "ГЭСВ от 1,51% до 19,55%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Автокредиты": {
+     "title": "Автокредит",
+     "url": "https://halykbank.kz/credits/avtocredit",
+     "rates": [
+      "ГЭСВ от 4,10% до 7,50%",
+      "ГЭСВ: от 13,75% до 14,50%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Депозиты": {
+     "title": "Депозиты",
+     "url": "https://halykbank.kz/deposits"
+    },
+    "Зарплатные проекты": {
+     "title": "Зарплатный проект",
+     "url": "https://halykbank.kz/business/card/onlajn-zarplatnyj-proekt"
+    },
+    "Отделения": {
+     "title": "Банкоматы",
+     "url": "https://halykbank.kz/map/atm"
+    },
+    "Кредиты МСБ": {
+     "title": "Кредиты",
+     "url": "https://halykbank.kz/business/credits",
+     "rates": [
+      "ГЭСВ от 22,5%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Эквайринг": {
+     "title": "Эквайринг",
+     "url": "https://halykbank.kz/business/payments"
+    },
+    "Гарантии": {
+     "title": "Гарантии",
+     "url": "https://halykbank.kz/business/garanty"
+    },
+    "Новости": {
+     "title": "Пресс-центр",
+     "url": "https://halykbank.kz/about/press_center"
+    },
+    "Тарифы": {
+     "title": "Тарифы",
+     "url": "https://halykbank.kz/tariffs"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Нурбанк",
+   "url": "https://nurbank.kz/ru/",
+   "legal": "АО \"Нурбанк\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Карты": {
+     "title": "Карта",
+     "url": "https://nurbank.kz/ru/bank/map/"
+    },
+    "Депозиты": {
+     "title": "Депозиты",
+     "url": "https://nurbank.kz/ru/person/deposits/"
+    },
+    "Новости": {
+     "title": "Все новости",
+     "url": "https://nurbank.kz/ru/bank/press-center/news/"
+    },
+    "Тарифы": {
+     "title": "Тарифы",
+     "url": "https://nurbank.kz/ru/person/tariffs/"
+    },
+    "Отделения": {
+     "title": "Банкоматы и офисы",
+     "url": "https://nurbank.kz/ru/bank/map/"
+    },
+    "РКО": {
+     "title": "Тарифные пакеты",
+     "url": "https://nurbank.kz/ru/legal/tariffs/"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Ситибанк Казахстан",
+   "url": "https://www.citigroup.com/global/about-us/global-presence/kazakhstan",
+   "legal": "АО \"Ситибанк Казахстан\"",
+   "checked": "2026-12-23",
+   "links": {},
+   "status": "Нет распознанных ссылок"
+  },
+  {
+   "name": "ICBC Алматы",
+   "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
+   "legal": "АО \"Торгово-промышленный Банк Китая в Алматы\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Новости": {
+     "title": "Новости",
+     "url": "https://www.kz.icbc.com.cn/ru/column/1438058489762431059.html"
+    },
+    "РКО": {
+     "title": "Открытие счета",
+     "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847708.html"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Freedom Bank",
+   "url": "https://bankffin.kz/ru",
+   "legal": "АО \"Фридом Банк Казахстан\"",
+   "status": "Нет обновления",
+   "checked": null,
+   "links": {}
+  },
+  {
+   "name": "Шинхан Банк Казахстан",
+   "url": "https://www.shinhan.kz/ru/",
+   "legal": "АО \"Шинхан Банк Казахстан\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Депозиты": {
+     "title": "Вклады",
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/vklady/"
+    },
+    "Карты": {
+     "title": "Дебетовые карты",
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/debetovye-karty/"
+    },
+    "РКО": {
+     "title": "Открытие счёта",
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/otkrytie-raschetnogo-scheta/"
+    },
+    "Тарифы": {
+     "title": "Тарифы",
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/tarify/"
+    },
+    "Цифровые сервисы": {
+     "title": "Интернет-банкинг",
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/internet-banking/"
+    },
+    "Зарплатные проекты": {
+     "title": "Зарплатный проект",
+     "url": "https://www.shinhan.kz/ru/yuridicheskim-litsam/zarplatnyy-proekt/"
+    },
+    "Кредиты МСБ": {
+     "title": "Юридическим лицам Кредитование, вклады и расчётно-кассовое обслуживание для бизнеса. Подробнее",
+     "url": "https://www.shinhan.kz/ru/yuridicheskim-litsam/"
+    },
+    "Потребкредиты": {
+     "title": "Кредитование Потребительский кредит под залог недвижимости, ставка от 19,5% годовых. Подробнее",
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/kreditovanie/",
+     "rates": [
+      "ГЭСВ от 20,0% до 35,0%"
+     ],
+     "checked": "2026-12-23"
+    },
+    "Новости": {
+     "title": "Все новости",
+     "url": "https://www.shinhan.kz/ru/news/"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "Банк Китая в Казахстане",
+   "url": "https://www.bankofchina.com/kz/ru/",
+   "legal": "АО ДБ \"Банк Китая в Казахстане\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Депозиты": {
+     "title": "Депозиты и счета",
+     "url": "https://www.bankofchina.com/kz/ru/cbservice/cb1/"
+    },
+    "Новости": {
+     "title": "Новости BOC",
+     "url": "https://www.bankofchina.com/kz/ru/aboutus/bi1/"
+    },
+    "Отделения": {
+     "title": "Филиалы",
+     "url": "https://www.bankofchina.com/kz/ru/aboutus/ab3/"
+    },
+    "Гарантии": {
+     "title": "Банковская гарантия",
+     "url": "https://www.bankofchina.com/kz/ru/cbservice/cb3/cb33/"
+    },
+    "Тарифы": {
+     "title": "Тарифы для юридических лиц",
+     "url": "https://www.bankofchina.com/kz/ru/bocinfo/bi4/202603/t20260316_25654812.html"
+    }
+   },
+   "status": "Каталог найден"
+  },
+  {
+   "name": "ВТБ Казахстан",
+   "url": "https://www.vtb-bank.kz/",
+   "legal": "ДО АО \"Банк ВТБ (Казахстан)\"",
+   "checked": "2026-12-23",
+   "links": {
+    "Депозиты": {
+     "title": "Депозитный калькулятор",
+     "url": "https://www.vtb-bank.kz/individuals/depozit-kalkulyator/"
+    },
+    "Карты": {
+     "title": "Платежные карточки",
+     "url": "https://www.vtb-bank.kz/individuals/platezhnye-kartochki/"
+    },
+    "Тарифы": {
+     "title": "Тарифы",
+     "url": "https://www.vtb-bank.kz/about/informatsiya-o-stavkakh-tarifakh/"
+    },
+    "Отделения": {
+     "title": "Банкоматы",
+     "url": "https://www.vtb-bank.kz/individuals/banking/atms/"
+    },
+    "Цифровые сервисы": {
+     "title": "Интернет-банкинг для физических лиц",
+     "url": "https://www.vtb-bank.kz/individuals/banking/mobilnyy-banking/"
+    },
+    "Зарплатные проекты": {
+     "title": "Зарплатные карточки",
+     "url": "https://www.vtb-bank.kz/individuals/platezhnye-kartochki/zarplatnyy-proekt/"
+    },
+    "Эквайринг": {
+     "title": "Эквайринг",
+     "url": "https://www.vtb-bank.kz/smallbusiness/ekvayring/"
+    },
+    "Гарантии": {
+     "title": "Гарантии и аккредитивы",
+     "url": "https://www.vtb-bank.kz/smallbusiness/garantii-i-akkreditivy/"
+    },
+    "РКО": {
+     "title": "Расчетно-кассовое обслуживание",
+     "url": "https://www.vtb-bank.kz/smallbusiness/raschetno-kassovoe-obsluzhivanie/"
+    },
+    "Кредиты МСБ": {
+     "title": "Гарантии и аккредитивы для малого бизнеса",
+     "url": "https://www.vtb-bank.kz/smallbusiness/garantii-i-akkreditivy/garantii-i-akkreditivy-dlya-malogo-biznesa/"
+    },
+    "Новости": {
+     "title": "Новости и пресс-релизы",
+     "url": "https://www.vtb-bank.kz/news/"
+    }
+   },
+   "status": "Каталог найден"
+  }
+ ],
+ "changes": [
+  {
+   "day": "2026-12-23",
+   "bank": "Bereke Bank",
+   "field": "Новости",
+   "kind": "Новая ссылка",
+   "url": "https://berekebank.kz/ru/about/press_center"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Bank RBK",
+   "field": "Карты",
+   "kind": "Новая ссылка",
+   "url": "https://bankrbk.kz/ru/individuals/card/cards"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Карты",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/map/atm"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Ипотека",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/credits/ipoteka"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Автокредиты",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/credits/avtocredit"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Депозиты",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/deposits"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Зарплатные проекты",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/business/card/onlajn-zarplatnyj-proekt"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Отделения",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/map/atm"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Кредиты МСБ",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/business/credits"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Эквайринг",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/business/payments"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Гарантии",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/business/garanty"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Новости",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/about/press_center"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Halyk Bank",
+   "field": "Тарифы",
+   "kind": "Новая ссылка",
+   "url": "https://halykbank.kz/tariffs"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Нурбанк",
+   "field": "Отделения",
+   "kind": "Новая ссылка",
+   "url": "https://nurbank.kz/ru/bank/map/"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "Банк Китая в Казахстане",
+   "field": "Тарифы",
+   "kind": "Новая ссылка",
+   "url": "https://www.bankofchina.com/kz/ru/bocinfo/bi4/202603/t20260316_25654812.html"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "ВТБ Казахстан",
+   "field": "Гарантии",
+   "kind": "Новая ссылка",
+   "url": "https://www.vtb-bank.kz/smallbusiness/garantii-i-akkreditivy/"
+  },
+  {
+   "day": "2026-12-23",
+   "bank": "ВТБ Казахстан",
+   "field": "Кредиты МСБ",
+   "kind": "Новая ссылка",
+   "url": "https://www.vtb-bank.kz/smallbusiness/garantii-i-akkreditivy/garantii-i-akkreditivy-dlya-malogo-biznesa/"
+  }
+ ]
+}

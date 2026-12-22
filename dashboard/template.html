@@ -126,9 +126,14 @@ section{margin-top:16px}
   .product dt,.report .mark{font-size:8pt}
 }
 .reportTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
-.reportTools button,.reportTools select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;max-width:100%;cursor:pointer}
+.reportTools input,.reportTools button,.reportTools select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;max-width:100%;cursor:pointer}
 @media(max-width:1100px){.desk{grid-template-columns:1fr}}
 @media print{nav,#menu,header,.reportTools,.banner{display:none!important}.wrap{display:block}main section.card{overflow:visible;padding:0;border:none}body{background:white;color:black}}
+#marketResults table td{padding:12px;vertical-align:middle}
+#marketResults tr:hover td{background:var(--bg)}
+.market-tabs{margin-top:20px}
+.market-tabs button.on{background:#0b7069}
+#findBank{width:min(100%,340px)}
 </style>
 </head>
 <body><div class="wrap" id="app"></div>
@@ -236,6 +241,57 @@ function reportHTML(report,region,date){
     '<div class="contents"><select aria-label="Оглавление" id="contents"><option value="report-top">Оглавление · к началу</option>'+toc.join('')+'</select><button id="topReport">↑ К началу</button></div>'+(context?'<p class="muted">'+esc(context)+'</p>':'')+body.join('');
 }
 
+const marketTabs=['Обзор рынка','Продукты','Halyk и конкуренты','Изменения','Отделения','Новости','Анализ Claude'];
+let bankTab=0,bankQuery='',category='',days=7;
+function marketHTML(D,comp){
+  const m=D.market||{},banks=m.banks||[],cats=m.categories||[];
+  const site=b=>b.url?link(b.url,b.name):esc(b.name);
+  const relevant=b=>!bankQuery||[b.name,b.legal,b.url].join(' ').toLowerCase().includes(bankQuery.trim().toLowerCase());
+  const items=b=>Object.entries(b.links).filter(([k])=>cats.includes(k)&&(!category||category===k));
+  const checked=b=>b.status==='Каталог найден';
+  const counts=[['Записей в реестре',banks.length],['Найдены разделы',banks.filter(checked).length],
+    ['Найдены значения ГЭСВ',banks.filter(b=>checked(b)&&Object.values(b.links).some(v=>v.rates&&!v.stale)).length],
+    ['Банков в отчёте Claude',new Set(D.competitors.map(c=>c.bank)).size]];
+  const top=`<div class="grid summary">${counts.map(([s,n])=>`<div class="card">${s}<b>${n}</b></div>`).join('')}</div>
+    <div class="muted">${link(m.registry,'Реестр АРРФР')} · сверка ${esc(m.registry_checked||'не выполнена')} · обход сайтов ${esc(m.day||'нет данных')}. Halyk входит в число записей. Отдельные лицензии ADCB показаны по реестру.</div>
+    <div class="tabs market-tabs">${marketTabs.map((t,i)=>`<button data-market="${i}" aria-pressed="${i===bankTab}" class="${i===bankTab?'on':''}">${t}</button>`).join('')}</div>`;
+  const options=(values,current)=>values.map(v=>`<option ${v===current?'selected':''}>${esc(v)}</option>`).join('');
+  const tools=`<div class="reportTools">${[0,1,4,5].includes(bankTab)?`<input type="search" aria-label="Найти банк" placeholder="Найти банк" id="findBank" value="${esc(bankQuery)}">`:''}
+    ${bankTab===1?`<select id="product" aria-label="Категория"><option value="">Все категории</option>${options(cats,category)}</select>`:''}
+    ${bankTab===3?`<select id="lookback" aria-label="Период">${[1,7,30].map(n=>`<option value="${n}" ${days===n?'selected':''}>${n===1?'Сегодня':'За '+n+' дней'}</option>`).join('')}</select>`:''}</div>`;
+  function table(heads,rows,message='Нет совпадений.'){
+    return rows.length?`<table><thead><tr>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table>`:`<p class="muted">${message}</p>`;
+  }
+  const filtered=banks.filter(relevant);
+  const ref=v=>link(v.url,v.title);
+  const terms=c=>`<table><tr><th>Продукт</th><th>Банк</th><th>Условия</th><th>Источник</th><th>Проверено</th></tr>${c}</table>`;
+  let content='';
+  if(bankTab===0){
+    content='<p>Ссылки найдены автоматически. Отсутствие ссылки не означает отсутствие продукта.</p>'+table(['Банк','Результат обхода','Категорий из '+cats.length,'Последний доступ','Материалы'],filtered.map(b=>[
+      site(b)+(b.name==='Halyk Bank'?' · база':''),esc(b.status),Object.keys(b.links).filter(k=>cats.includes(k)).length,esc(b.checked||'—'),
+      ['Тарифы','Новости','Отделения'].filter(k=>b.links[k]).map(k=>link(b.links[k].url,k)).join(' · ')||'—']));
+  }else if(bankTab===1){
+    content='<p>Предварительные фрагменты страниц. У одного банка могут быть разные сроки, суммы и программы. Проверьте условия по ссылке.</p>'+table(['Категория','Банк','Страница','Текст о ставке','Дата наблюдения'],filtered.flatMap(b=>items(b).map(([k,v])=>[
+      esc(k),esc(b.name),ref(v),esc(v.rates?.join(' · ')||'Требуется проверка')+(v.stale||!checked(b)?' · архив':''),esc(v.checked||b.checked||'—')])).sort((a,b)=>a[0].localeCompare(b[0],'ru')),'Для такой выборки нет распознанных страниц.');
+  }else if(bankTab===2){
+    const shared=D.competitors.filter(c=>D.competitors.some(x=>x.category===c.category&&x.bank==='Halyk Bank')&&D.competitors.some(x=>x.category===c.category&&x.bank!=='Halyk Bank'));
+    content='<p>Продукты одной категории из проверенного отчёта. Суммы и сроки могут различаться. Рейтинг не рассчитывается.</p>'+table(['Продукт','Банк','Опубликованные условия','Дата'],shared.map(c=>[esc(c.category),link(c.url,c.bank),esc(c.condition),esc(c.checked)]),'Нет пар для сравнения.');
+  }else if(bankTab===3){
+    const events=[...(m.changes||[])];
+    for(const e of D.daily?.changes||[])if(['Halyk','BCC'].includes(e.source)&&e.previous&&e.previous.value!==e.row.value)
+      events.push({day:e.day,bank:e.source,field:e.row.name,url:e.row.url,kind:'ГЭСВ',before:[e.previous.value+'%'],after:[e.row.value+'%']});
+    const cutoff=Date.parse(m.day)-(days-1)*86400000;
+    content='<p>Первое наблюдение служит базой. Смена ссылки или текста требует проверки и сама по себе не подтверждает изменение тарифа.</p>'+table(['Дата','Банк','Событие','Было','Стало'],events.filter(e=>Date.parse(e.day)>=cutoff).sort((a,b)=>b.day.localeCompare(a.day)).map(e=>[esc(e.day),esc(e.bank),link(e.url,e.field+' · '+e.kind),esc(e.before?.join(', ')||'—'),esc(e.after?.join(', ')||'—')]),'За выбранный период изменений не зафиксировано.');
+  }else if(bankTab===4||bankTab===5){
+    const field=bankTab===4?'Отделения':'Новости';
+    content='<p>'+(bankTab===4?'Проверьте доступность в нужном городе на карте банка. Банкомат не подтверждает наличие филиала.':'Официальные разделы новостей и пресс-центры банков.')+'</p>'+table(['Банк','Раздел на сайте','Последний доступ'],filtered.filter(b=>b.links[field]).map(b=>[esc(b.name),ref(b.links[field])+(b.links[field].articles||[]).map(a=>'<p>'+link(a.url,a.name)+'</p>').join(''),esc(b.checked)+(checked(b)?'':' · архив')]),'Ссылки не найдены.');
+  }else{
+    const advice=D.actions.filter(x=>/конкурент|сравнить публичные|гэсв|тариф/i.test(x.action));
+    content='<h2>Рекомендации последнего исследования</h2>'+ (advice.map(x=>'<p>'+esc(x.action)+' · '+esc(x.horizon)+' дней</p>').join('')||'<p>Для банков нет отдельных рекомендаций.</p>')+'<h2>Проверенные условия</h2>'+(comp?terms(comp):'Нет данных');
+  }
+  return top+tools+'<section id="marketResults" class="card">'+content+'</section>';
+}
+
 function render(){
   const D=DATA, app=$('#app');
   const [page,title]=pages.find(([id])=>location.hash==='#'+id)||pages[0];
@@ -319,7 +375,7 @@ function render(){
     trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`+changes,
     risks: `<section class="card"><h2>Риски и ранние сигналы</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
     radar: `<section class="card"><h2>Возможности роста</h2>${opp?`<table><tr><th>#</th><th>Возможность и сигнал</th><th>Сегмент и продукты</th><th class="r">A/B/C</th><th class="r">Итог</th><th>Уверенность</th></tr>${opp}</table><div class="src">A — привлекательность, B — подтверждённость, C — применимость продуктов; шкала 1–5, экспертная эвристика.</div>`:'<div class="muted">Нет данных.</div>'}</section>`,
-    banks: `<section class="card"><h2>Условия конкурентов</h2>${comp?`<table><tr><th>Категория</th><th>Банк</th><th>Публичное условие</th><th></th><th>Проверено</th></tr>${comp}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    banks: page==='banks'?marketHTML(D,comp):'',
     events: `<section class="card"><h2>События мониторинга</h2>${evs?`<table><tr><th>Дата</th><th>Событие</th><th>Тип</th><th>Значимость</th><th></th></tr>${evs}</table>`:'<div class="muted">Новых событий нет.</div>'}</section>`,
     plan: `<section class="card"><h2>План действий на 30, 60 и 90 дней</h2>${act?`<table><tr><th>Действие</th><th>Основание</th><th>Сегмент</th><th>KPI</th><th>Приоритет</th></tr>${act}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
     gaps: (!S.last_error?.includes('дашборд-артефакт не обновлён')?banner:'')+`<section class="card"><h2>Проверка источников</h2>${esc(D.period)}<p>Подтверждено: ${fmt(D.verification.verified)} · Расхождения: ${fmt(D.verification.mismatch)} · Не найдено: ${fmt(D.verification.not_found)} · Устарело: ${fmt(D.verification.outdated)}</p></section><section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`
@@ -339,6 +395,20 @@ function render(){
     };
     select.onchange();
     $('#print').onclick=()=>window.print();
+  }
+  if(page==='banks'){
+    app.querySelectorAll('[data-market]').forEach(btn=>btn.onclick=()=>{
+      bankTab=Number(btn.dataset.market);bankQuery='';render();
+      document.querySelector('.market-tabs .on').focus();
+    });
+    if($('#findBank'))$('#findBank').oninput=e=>{
+      bankQuery=e.target.value;
+      const fragment=document.createElement('div');
+      fragment.innerHTML=marketHTML(D,comp);
+      $('#marketResults').replaceWith(fragment.querySelector('#marketResults'));
+    };
+    if($('#product'))$('#product').onchange=e=>{category=e.target.value;render();$('#product').focus()};
+    if($('#lookback'))$('#lookback').onchange=e=>{days=Number(e.target.value);render();$('#lookback').focus()};
   }
   const menu=$('#menu'), nav=$('#sections');
   menu.onclick=()=>{nav.classList.add('open');menu.setAttribute('aria-expanded','true');nav.querySelector('[aria-current]').focus()};
