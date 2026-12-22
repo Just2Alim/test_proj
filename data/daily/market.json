@@ -58,7 +58,8 @@
     },
     "Новости": {
      "title": "Новости",
-     "url": "https://alataucitybank.kz/ru/articles/all"
+     "url": "https://alataucitybank.kz/ru/articles/all",
+     "articles": []
     },
     "Кредиты МСБ": {
      "title": "Кредиты",
@@ -150,7 +151,21 @@
     },
     "Новости": {
      "title": "Пресс-центр",
-     "url": "https://berekebank.kz/ru/about/press_center"
+     "url": "https://berekebank.kz/ru/about/press_center",
+     "articles": [
+      {
+       "name": "Уведомление о порядке закрытия банковского счета",
+       "url": "https://berekebank.kz/ru/about/press_center/news/254"
+      },
+      {
+       "name": "23.11.2026 1 миллион яиц в сутки: как казахстанская птицефабрика наращивает производство",
+       "url": "https://berekebank.kz/ru/about/press_center/articles/431"
+      },
+      {
+       "name": "19.10.2026 От козьей фермы до экспорта шмелей: в Казахстане выбрали лучший малый и средний бизнес",
+       "url": "https://berekebank.kz/ru/about/press_center/articles/422"
+      }
+     ]
     },
     "Отделения": {
      "title": "Отделения и банкоматы",
@@ -227,7 +242,8 @@
     },
     "Новости": {
      "title": "Жаңалықтар",
-     "url": "https://kmf.kz/kz/news"
+     "url": "https://kmf.kz/kz/news",
+     "articles": []
     }
    },
    "status": "Каталог найден"
@@ -342,7 +358,21 @@
     },
     "Новости": {
      "title": "Жаңалықтар",
-     "url": "https://zamanbank.kz/news"
+     "url": "https://zamanbank.kz/news",
+     "articles": [
+      {
+       "name": "08.12.2026 Zaman Bank FinOtinish цифрлық платформасына қосылды",
+       "url": "https://zamanbank.kz/news-inner/zaman-bank-podklyuchilsya-k-cifrovoj-platforme-finotinish"
+      },
+      {
+       "name": "30.10.2026 Zaman Bank Global Retail Banking Innovation Awards 2026 нұсқасы бойынша ислам банкингін цифрлық трансформациялауда үздік деп танылды",
+       "url": "https://zamanbank.kz/news-inner/zaman-bank-priznan-luchshim-v-cifrovoj-transformacii-islamskogo-bankinga-po-versii-global-retail-banking-innovation-awards-2026"
+      },
+      {
+       "name": "02.10.2026 Жеке тұлғалар үшін кешенді банктік қызмет көрсету шартына өзгерістер мен толықтырулар",
+       "url": "https://zamanbank.kz/news-inner/izmeneniya-i-dopolneniya-v-dogovor-kompleksnogo-bankovskogo-obsluzhivaniya-dlya-fizicheskih-lic"
+      }
+     ]
     }
    },
    "status": "Каталог найден"
@@ -422,7 +452,21 @@
     },
     "Новости": {
      "title": "Пресс-центр",
-     "url": "https://halykbank.kz/about/press_center"
+     "url": "https://halykbank.kz/about/press_center",
+     "articles": [
+      {
+       "name": "Двадцать лет на Лондонской бирже: доверие, проверенное временем 17.12.2026",
+       "url": "https://halykbank.kz/about/press_center/news/9739"
+      },
+      {
+       "name": "О режиме работы Halyk Bank в праздничный день 14.12.2026",
+       "url": "https://halykbank.kz/about/press_center/news/9738"
+      },
+      {
+       "name": "Уведомление об изменении внутренних документов Halyk Invest 07.12.2026",
+       "url": "https://halykbank.kz/about/press_center/news/9737"
+      }
+     ]
     },
     "Тарифы": {
      "title": "Тарифы",
@@ -447,7 +491,21 @@
     },
     "Новости": {
      "title": "Все новости",
-     "url": "https://nurbank.kz/ru/bank/press-center/news/"
+     "url": "https://nurbank.kz/ru/bank/press-center/news/",
+     "articles": [
+      {
+       "name": "Временная приостановка проведения операций через систему денежных переводов «Korona»",
+       "url": "https://nurbank.kz/ru/bank/press-center/news/2072-vremennaya-priostanovka-provedeniya-operatsiy-cherez-sistemu-denejnyh-perevodov-korona/"
+      },
+      {
+       "name": "Режим работы отделений в праздничный день 16 декабря 2026 г.",
+       "url": "https://nurbank.kz/ru/bank/press-center/news/2071-rejim-raboty-otdeleniy-v-prazdnichnyy-den-16-dekabrya-2026-g/"
+      },
+      {
+       "name": "FinOtinish — платформа для обращений потребителей финансовых услуг",
+       "url": "https://nurbank.kz/ru/bank/press-center/news/2070-finotinish--platforma-dlya-obrascheniy-potrebiteley-finansovyh-uslug/"
+      }
+     ]
     },
     "Тарифы": {
      "title": "Тарифы",
@@ -480,7 +538,8 @@
    "links": {
     "Новости": {
      "title": "Новости",
-     "url": "https://www.kz.icbc.com.cn/ru/column/1438058489762431059.html"
+     "url": "https://www.kz.icbc.com.cn/ru/column/1438058489762431059.html",
+     "articles": []
     },
     "РКО": {
      "title": "Открытие счета",
@@ -541,7 +600,21 @@
     },
     "Новости": {
      "title": "Все новости",
-     "url": "https://www.shinhan.kz/ru/news/"
+     "url": "https://www.shinhan.kz/ru/news/",
+     "articles": [
+      {
+       "name": "Новости банка 22 октября 2026 г. ПРЕДУПРЕЖДЕНИЕ о последствиях участия в дропперской деятельности Передача банковской карты, счета и кодов доступа другому лицу – УГОЛОВНОЕ преступление Подробнее",
+       "url": "https://www.shinhan.kz/ru/news/preduprezhdenie/"
+      },
+      {
+       "name": "25 мая 2026 г. Сообщить о мошенничестве Если вы столкнулись с мошенничеством или подозреваете, что ваши данные либо счёт могли быть скомпрометированы, сообщите об этом в банк. Обращение рассматривается в течение 3 рабочи",
+       "url": "https://www.shinhan.kz/ru/news/soobschit-o-moshennichestve/"
+      },
+      {
+       "name": "21 апреля 2026 г. Что делать если на ваше имя оформлен мошеннический кредит? ПАМЯТКА «ЧТО ДЕЛАТЬ, ЕСЛИ НА ВАШЕ ИМЯ ОФОРМЛЕН МОШЕННИЧЕСКИЙ КРЕДИТ» Подробнее",
+       "url": "https://www.shinhan.kz/ru/news/chto-delat-esli-na-vashe-imya-oformlen-moshennicheskiy-kredit/"
+      }
+     ]
     }
    },
    "status": "Каталог найден"
@@ -558,7 +631,8 @@
     },
     "Новости": {
      "title": "Новости BOC",
-     "url": "https://www.bankofchina.com/kz/ru/aboutus/bi1/"
+     "url": "https://www.bankofchina.com/kz/ru/aboutus/bi1/",
+     "articles": []
     },
     "Отделения": {
      "title": "Филиалы",
@@ -623,7 +697,21 @@
     },
     "Новости": {
      "title": "Новости и пресс-релизы",
-     "url": "https://www.vtb-bank.kz/news/"
+     "url": "https://www.vtb-bank.kz/news/",
+     "articles": [
+      {
+       "name": "22 декабря Платежную карту МИР теперь можно получить в день обращения",
+       "url": "https://www.vtb-bank.kz/news/1181/"
+      },
+      {
+       "name": "8 декабря Банк ВТБ (Казахстан) подключился к платформе FinOtinish",
+       "url": "https://www.vtb-bank.kz/news/1175/"
+      },
+      {
+       "name": "13 ноября Работа сервисов банка восстановлена",
+       "url": "https://www.vtb-bank.kz/news/1173/"
+      }
+     ]
     }
    },
    "status": "Каталог найден"
