@@ -39,3 +39,15 @@ for(let i=0;i<7;i++){
   assert.match(app.innerHTML,/id="marketResults"/);
   if(i===1)assert.match(app.innerHTML,/id="product"/);
 }
+
+env.location.hash='#overview';
+vm.runInContext('render()',env);
+for(const title of ['Что изменилось сегодня','Главный вывод Claude','Ключевые показатели',
+    'Активность конкурентов','Задачи на неделю','Приоритеты на 30 дней','Возможности роста',
+    'Риски для проверки','Новые публикации','Обзор исследования']){
+  assert.ok(app.innerHTML.includes(title),title);
+}
+assert.ok(app.innerHTML.includes('grid summary'));
+if(vm.runInContext("DATA.daily?.sources?.['НБРК']?.rows?.length",env)){
+  assert.ok(app.innerHTML.includes('Курсы НБРК'));
+}

@@ -134,6 +134,22 @@ section{margin-top:16px}
 .market-tabs{margin-top:20px}
 .market-tabs button.on{background:#0b7069}
 #findBank{width:min(100%,340px)}
+.morning{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.morning section,.desk section{margin:0;min-width:0}
+.morning .lead{background:linear-gradient(110deg,#093d43,#10675e);color:white;border:0;padding:22px}
+.brief-label,.lead a{color:#adf4e1;font-size:14px;font-weight:600}
+.lead p{font-size:clamp(16px,1.15vw,20px);line-height:1.5;margin:12px 0}
+.brief-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
+.brief-heading h2{margin:0}
+.featured{grid-template-columns:repeat(5,minmax(0,1fr))}
+.metric{display:flex;flex-direction:column;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
+.metric strong{font-size:24px;line-height:1.2}
+.metric small{font-size:13px;color:var(--muted)}
+.metric .src{margin-top:auto}
+.morning ol{padding-left:20px}.morning li::marker{color:var(--acc);font-weight:700}
+@media(max-width:1250px){.featured{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}}
+@media(max-width:980px){.morning{grid-template-columns:1fr}}
+@media(max-width:520px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .metric{padding:12px}.metric:last-child:nth-child(odd){grid-column:1/-1}.metric strong{font-size:20px}}
 </style>
 </head>
 <body><div class="wrap" id="app"></div>
@@ -340,7 +356,7 @@ function render(){
   const entry=(label,text,extra='')=>`<div class="entry"><div class="muted">${label}</div><p>${text}</p>${extra}</div>`;
   const actions=D.actions.filter(x=>Number(x.horizon)===30).sort((a,b)=>Number(b.priority==='высокий')-Number(a.priority==='высокий'));
   const priorities=actions.slice(0,3).map(x=>entry(esc(x.segment)+' · '+esc(x.priority)+' приоритет',esc(x.action),`<div class="muted">Результат · ${esc(x.kpi)}</div>`)).join('');
-  const signals=D.warnings.filter(x=>['red','yellow'].includes(x.level)).sort((a,b)=>Number(b.level==='red')-Number(a.level==='red')).slice(0,2)
+  const signals=D.warnings.filter(x=>['red','yellow'].includes(x.level)).sort((a,b)=>Number(b.level==='red')-Number(a.level==='red')).slice(0,3)
     .map(x=>entry(lt[x.level]+' · '+esc(x.period),link(x.url,x.indicator)+' · '+fmt(x.value),esc(x.mechanism))).join('');
   const unavailable=Object.keys(errors).map(name=>{
     const archived=daily.archive?.[name];
@@ -359,10 +375,62 @@ function render(){
   const changes=`<section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'Нет изменений'}</section>`;
   const currency=(sources['НБРК']?.rows||[]).map(r=>`<span><b>${esc(r.name)}</b> ${fmt(r.value)} ₸</span>`).join('');
   const fx=currency?`<div class="rates"><a href="#daily">Курсы НБРК</a>${currency}<span class="muted">на ${esc(sources['НБРК'].rows[0].period)} · предварительно</span></div>`:'';
+  function briefing(){
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date());
+    const date=v=>esc((v||'').split('-').reverse().join('.'));
+    const market=D.market||{};
+    const current=(daily.changes||[]).filter(e=>e.day===today);
+    const updates=current.filter(e=>e.previous && e.previous.value!==e.row.value && e.row.value!=null);
+    const stories=current.filter(e=>!e.previous && e.row.value==null && e.row.period===today);
+    const dailyLines=updates.map(e=>entry(esc(e.source)+' · '+esc(e.row.period||e.day),
+      link(e.row.url,e.row.name)+' · '+fmt(e.previous.value)+' → <b>'+fmt(e.row.value)+' '+esc(e.row.unit)+'</b>'));
+    dailyLines.push(...stories.map(e=>entry(esc(e.source),link(e.row.url,e.row.name))));
+    const empty=daily.day!==today?'Сегодняшний сбор ещё не поступил.':Object.keys(errors).length?
+      'В доступных источниках изменений не найдено. Часть источников не обновилась.':'Новых значений и публикаций за сегодня не найдено.';
+    const changesToday=dailyLines.length?dailyLines.slice(0,3).join(''):'<p>'+empty+'</p>';
+    const since=Date.parse(today)-6*86400000;
+    const activity=(market.changes||[]).filter(e=>Date.parse(e.day)>=since);
+    for(const e of daily.changes||[]){
+      if(['Halyk','BCC'].includes(e.source)&&e.previous&&e.previous.value!==e.row.value&&Date.parse(e.day)>=since)
+        activity.push({day:e.day,bank:e.source,field:e.row.name,kind:'ГЭСВ',before:[e.previous.value+'%'],after:[e.row.value+'%'],url:e.row.url});
+    }
+    const moves=activity.sort((a,b)=>b.day.localeCompare(a.day)).slice(0,3).map(e=>entry(date(e.day)+' · '+esc(e.bank),
+      link(e.url,e.field+' · '+e.kind),e.after?esc(e.before.join(', ')+' → '+e.after.join(', ')):'')).join('');
+    const bankCount=(market.banks||[]).filter(b=>b.status==='Каталог найден').length;
+    const report=reports[0], body=report?.body||'';
+    const mainPoint=body.match(/^(?:- )?\[РЕКОМЕНДАЦИЯ\]\s*(?:Главное:\s*)?(.+)$/mi)?.[1]||
+      body.match(/^(?:- )?\[ВЫВОД\]\s*(.+)$/mi)?.[1];
+    const selected=[/базовая ставка/i,/годовая инфляция/i,/кредиты банковского сектора/i,/кредиты малому/i,/депозиты резидентов/i]
+      .map(rx=>D.indicators.find(i=>rx.test(i.name))).filter(Boolean);
+    const metrics=selected.map(i=>{
+      const points=i.unit.startsWith('%')&&Number.isFinite(i.prev_value);
+      const diff=points?i.value-i.prev_value:i.change_pct;
+      const delta=Number.isFinite(diff)&&i.prev_period?
+        (Math.abs(diff)<0.00001?'Без изменений':(diff>0?'+':'')+fmt(Number(diff.toFixed(2)))+(points?' п.п.':'%'))+' · база: '+esc(i.prev_period):'Нет базы сравнения';
+      return `<div class="card metric"><div class="muted">${esc(i.name)}</div><strong>${fmt(i.value)} <small>${esc(i.unit)}</small></strong>
+        <div>${delta}</div><div class="src">${link(i.url,i.period)}</div></div>`;
+    }).join('');
+    const steps=actions.filter(a=>!/внутренн|своего филиала|клиентской баз/i.test(a.action+' '+a.kpi)).slice(0,3);
+    const tasks=steps.map(a=>`<li><b>${esc(a.segment)}</b> · ${esc(a.action)}</li>`).join('');
+    return `<div class="morning">
+      <section class="card lead"><div class="brief-label">Главный вывод Claude · ${report?esc(reportDate(report)):'нет отчёта'}</div>
+        <p>${mainPoint?esc(mainPoint.replaceAll('**','').replace(/^./,letter=>letter.toUpperCase())):'В последнем исследовании нет отдельного заключения.'}</p>
+        <a class="jump" href="#reports">Открыть исследование →</a></section>
+      <section class="card"><h2>Что изменилось сегодня</h2><div class="muted">${date(today)} · предварительные данные</div>
+        ${changesToday}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div>
+      <div class="brief-heading"><h2>Ключевые показатели</h2><a class="jump" href="#trend">Динамика →</a></div>
+      <div class="grid featured">${metrics||'Нет подтверждённых показателей.'}</div>
+      <div class="morning"><section class="card"><h2>Задачи на неделю</h2><div class="muted">Предлагаемые первые шаги из плана на 30 дней</div>
+      ${tasks?'<ol>'+tasks+'</ol>':'<p>Нет подходящих действий.</p>'}<a class="jump" href="#plan">Открыть план →</a></section>
+      <section class="card"><h2>Активность конкурентов</h2><div class="muted">За 7 дней · ${market.day?'проверка '+date(market.day):'нет данных'}</div>
+      ${moves||'<p>'+(bankCount?'В отслеживаемых данных изменений не зафиксировано.':'Нет доступных наблюдений.')+'</p>'}
+      <p class="src">Найдены разделы у ${bankCount} из ${(market.banks||[]).length} записей. Изменения требуют проверки.</p>
+      <a class="jump" href="#banks" id="recentBanks">Изменения за неделю →</a></section></div>`;
+  }
   const panels={
-    overview: `${fx}<div class="grid summary">${summary}</div><div class="desk"><div class="grid">
+    overview: `${fx}${page==="overview"?briefing():""}<div class="brief-heading"><h2>Обзор исследования</h2></div><div class="grid summary">${summary}</div><div class="desk"><div class="grid">
       <section class="card focus"><h2>Приоритеты на 30 дней</h2>${priorities||'Нет рекомендаций на этот период.'}<a class="jump" href="#plan">Весь план действий →</a></section>
-      <section class="card"><h2>Возможности роста</h2>${D.opportunities.slice(0,2).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
+      <section class="card"><h2>Возможности роста</h2>${[...D.opportunities].sort((a,b)=>b.a+b.b+b.c-a.a-a.b-a.c).slice(0,3).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
       <div class="grid"><section class="card"><h2>Риски для проверки</h2>${signals||'<p>Нет отмеченных сигналов.</p>'}<a class="jump" href="#risks">Все индикаторы →</a></section>
       <section class="card"><h2>Новые публикации</h2><div class="muted">До проверки аналитиком</div>${headlines||'<p>Нет публикаций.</p>'}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div></div>`,
     daily: `<section class="card"><h2>Предварительные данные · ${esc(daily.day||'сбор ещё не выполнен')}</h2>
@@ -410,6 +478,7 @@ function render(){
     if($('#product'))$('#product').onchange=e=>{category=e.target.value;render();$('#product').focus()};
     if($('#lookback'))$('#lookback').onchange=e=>{days=Number(e.target.value);render();$('#lookback').focus()};
   }
+  if(page==='overview' && $('#recentBanks'))$('#recentBanks').onclick=()=>{bankTab=3;days=7;bankQuery=''};
   const menu=$('#menu'), nav=$('#sections');
   menu.onclick=()=>{nav.classList.add('open');menu.setAttribute('aria-expanded','true');nav.querySelector('[aria-current]').focus()};
   const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()};
@@ -422,8 +491,12 @@ render();
 // Recheck the published file on return and while the portal is open.
 if(location.protocol==='https:'){
   let lastCheck=0;
+  const localDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date());
+  let shownDay=localDay();
   async function refreshPortal(){
-    if(document.hidden || Date.now()-lastCheck<60000)return;
+    if(document.hidden)return;
+    if(shownDay!==localDay()){shownDay=localDay();if(!location.hash||location.hash==='#overview')render()}
+    if(Date.now()-lastCheck<60000)return;
     lastCheck=Date.now();
     try{
       const res=await fetch('./version.txt?check='+lastCheck,{cache:'no-store'});
