@@ -1,0 +1,35 @@
+name: RBI daily public data
+on:
+  schedule:
+    - cron: '0 3 * * *' # 08:00 Kazakhstan
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rbi-daily
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check parsers
+        run: python3 -B -m unittest discover -s tests -p 'test_daily.py' -v
+      - name: Collect public observations
+        id: collect
+        continue-on-error: true
+        run: python3 -B scripts/rbi.py daily
+      - name: Save daily files only
+        run: |
+          set -eu
+          git add -- data/daily/observations.json data/daily/weekly.json data/daily/index.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh daily public observations"
+            git push origin HEAD:"$GITHUB_REF"
+          fi
+      - name: Report collection failure
+        if: steps.collect.outcome == 'failure'
+        run: exit 1

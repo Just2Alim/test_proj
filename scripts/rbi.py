@@ -590,6 +590,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-git", action="store_true")
     sp = ap.add_subparsers(dest="cmd", required=True)
+    sp.add_parser("daily", help="Собрать предварительные открытые данные без Claude и Git")
     s = sp.add_parser("start"); s.add_argument("--task", required=True, choices=["weekly", "monitoring", "manual"])
     s = sp.add_parser("commit"); s.add_argument("--run", required=True)
     s = sp.add_parser("fail"); s.add_argument("--run", required=True); s.add_argument("--reason", required=True)
@@ -598,6 +599,10 @@ def main():
     s = sp.add_parser("set-url"); s.add_argument("url")
     sp.add_parser("status")
     a = ap.parse_args()
+    if a.cmd == "daily":
+        sys.path.insert(0, ROOT)
+        from collectors.daily import run
+        sys.exit(run(ROOT, region(), now().date().isoformat()))
     g = Git(not a.no_git)
     {"start": cmd_start, "commit": cmd_commit, "fail": cmd_fail, "warn": cmd_warn, "build-dashboard": cmd_build,
      "set-url": cmd_set_url, "status": cmd_status}[a.cmd](a, g)
