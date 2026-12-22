@@ -1,0 +1,10 @@
+{
+ "last_success": "2026-12-21T07:24:01+05:00",
+ "last_attempt": "2026-12-21T07:24:27+05:00",
+ "last_result": "успех с предупреждением",
+ "last_error": "дашборд-артефакт не обновлён: по ссылке опубликована версия 3.0 из ветки claude/dreamy-johnson-n9gk6p, не влитой в main (данные на странице — на 13.12.2026); сборка из main (шаблон 2.x) откатила бы новый дизайн. Данные запуска сохранены в истории, data/latest.json и dashboard/build/index.html; нужно решение владельца: влить ветку 3.0 или разрешить перезапись артефакта сборкой из main",
+ "consecutive_failures": 0,
+ "runs_total": 4,
+ "dashboard_url": "https://claude.ai/artifact/7LWE9pkVDjdDnxtFyVeS8d",
+ "last_rejected": []
+}
