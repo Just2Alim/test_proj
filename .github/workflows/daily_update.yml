@@ -1,7 +1,7 @@
 name: RBI daily public data
 on:
   schedule:
-    - cron: '0 3 * * *' # 08:00 Kazakhstan
+    - cron: '0 2 * * *' # 07:00 Kazakhstan
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,20 +10,25 @@ concurrency:
   cancel-in-progress: false
 jobs:
   daily:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Check parsers
-        run: python3 -B -m unittest discover -s tests -p 'test_daily.py' -v
+        run: python3 -B -m unittest discover -s tests -v
       - name: Collect public observations
         id: collect
         continue-on-error: true
         run: python3 -B scripts/rbi.py daily
-      - name: Save daily files only
+      - name: Build private portal
+        run: |
+          python3 -B scripts/rbi.py --no-git build-dashboard
+          node tests/check_portal.js
+      - name: Save private portal and observations
         run: |
           set -eu
-          git add -- data/daily/observations.json data/daily/weekly.json data/daily/index.html
+          git add -- data/daily/observations.json data/daily/weekly.json data/daily/index.html dashboard/build/index.html
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

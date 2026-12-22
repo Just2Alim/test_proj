@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Executive Dashboard</title>
+<title>RBI KZ · Региональный обзор</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--muted:#5d6676;--line:#e2e5ea;--acc:#0b6e6e;--up:#1e7b34;--down:#b3261e;--warn:#a86400;--na:#8a919c}
 @media (prefers-color-scheme:dark){:root{--bg:#13161b;--card:#1b1f26;--ink:#e7e9ec;--muted:#9aa2ae;--line:#2b313a;--acc:#4fc3c3;--up:#7bd88f;--down:#ff8a80;--warn:#f2b84b;--na:#6b7280}}
@@ -67,6 +67,21 @@ td.r{text-align:right;font-variant-numeric:tabular-nums}
 .banner.err{border-color:var(--down);color:var(--down)}.banner.ok{border-color:var(--up)}
 .lbl{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--line);color:var(--muted)}
 section{margin-top:16px}
+.desk{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.desk>*{min-width:0}
+.entry{padding:13px 0;border-top:1px solid var(--line)}
+.entry p{margin:5px 0}
+.entry .muted,.stamp{font-size:13px}
+.entry a, .jump{text-decoration:none;font-weight:600}
+.entry a:hover,.jump:hover{text-decoration:underline}
+.stamp{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);margin-top:8px}
+.stamp strong{color:var(--warn)}
+.focus{border-left:4px solid var(--acc)}
+.report{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+.reportTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.reportTools button,.reportTools select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;max-width:100%;cursor:pointer}
+@media(max-width:1100px){.desk{grid-template-columns:1fr}}
+@media print{nav,#menu,header,.reportTools,.banner{display:none!important}.wrap{display:block}main section.card{overflow:visible;padding:0;border:none}body{background:white;color:black}}
 </style>
 </head>
 <body><div class="wrap" id="app"></div>
@@ -91,9 +106,11 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>
 const ST={verified:'✅ подтверждено',mismatch:'⚠️ расхождение',not_found:'❌ не найдено',outdated:'🕓 устарело'};
 const dtf=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'});};
 const fmt=v=>typeof v==='number'?v.toLocaleString('ru-RU'):esc(v);
-const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||'источник')}</a>`:'<span class="nosrc">нет ссылки — не использовать</span>';
+const link=(u,t)=>/^https:\/\/[^\s]+$/i.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||'источник')}</a>`:'<span class="nosrc">нет ссылки — не использовать</span>';
 const pages = [
   ['overview','Сводка','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['daily','Ежедневный обзор','M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9M12 7v5l4 2'],
+  ['sector','Банковский рынок','M3 21V8l9-5 9 5v13H3zm5-10v6m8-6v6'],
   ['metrics','Показатели','M4 20V10m8 10V4m8 16V7'],
   ['trend','Динамика','M3 18l6-7 4 4 8-10m-7 0h7v7'],
   ['risks','Риски','M12 3L2 21h20L12 3z M12 10v4m0 3v.3'],
@@ -101,6 +118,7 @@ const pages = [
   ['banks','Конкуренты','M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18'],
   ['events','События','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18'],
   ['plan','План действий','M3 6l2 2 4-5m3 3h9M3 15l2 2 4-5m3 3h9'],
+  ['reports','Отчёты','M5 3h10l4 4v14H5zM9 11h6m-6 5h6'],
   ['gaps','Ограничения','M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM12 8v5m0 3v.2']
 ];
 let group='Все';
@@ -111,11 +129,18 @@ function render(){
   const banner=(S.last_result==='ошибка'||S.last_result==='успех с предупреждением')
     ? `<details class="banner err"><summary><b>${S.last_result==='ошибка'?'Последнее обновление не удалось':'Обновление прошло с предупреждением'}</b> (${dtf(S.last_attempt)})</summary>${esc(S.last_error)}. Показана последняя корректная версия данных. Следующий плановый запуск повторит попытку.</details>`
     : (S.last_success?`<div class="banner ok">Последнее успешное обновление: <b>${dtf(S.last_success)}</b>${S.last_result&&S.last_result!=='успех'?' · '+esc(S.last_result):''}${D.checked?' · последняя проверка источников: '+dtf(D.checked):''}</div>`:'');
-  const head=`<header><div><h1>${title} · ${esc(D.region)}</h1><div class="muted">Период: ${esc(D.period||'—')} · Данные обновлены: ${dtf(D.updated)} · Только открытые источники · в панели только подтверждённые данные</div></div>
-  <div class="badges"><span class="b">✅ ${D.verification.verified}</span><span class="b">⚠️ ${D.verification.mismatch}</span><span class="b">❌ ${D.verification.not_found}</span><span class="b">🕓 ${D.verification.outdated}</span></div></header>`+banner;
+  const daily=D.daily||{}, sources=daily.sources||{}, errors=daily.errors||{}, reports=D.reports||[];
+  const weekly=D.weekly_updated||D.updated;
+  const stamp=(v,days)=>!v?'нет данных':Date.now()-Date.parse(v)>days*86400000?`<strong>${dtf(v)} · требуется обновление</strong>`:dtf(v);
+  const head=`<header><div><h1>${title} · ${esc(D.region)}</h1>
+    <div class="stamp"><span>Анализ Claude · ${stamp(weekly,8)}</span>
+    <a href="#daily">Сбор данных · ${esc(daily.day||'нет данных')}</a>
+    ${Object.keys(errors).length?'<a href="#daily">Недоступно источников: '+Object.keys(errors).length+'</a>':''}
+    ${daily.day && Date.now()-Date.parse(daily.day+'T07:00:00+05:00')>36*3600000?'<strong>Сбор задерживается</strong>':''}
+    ${location.search.includes('offline=1')?'<strong>Открыта сохранённая копия</strong>':''}</div></div></header>`;
   const groups=['Все',...new Set(D.indicators.map(i=>i.group))];
   const list=D.indicators.filter(i=>group==='Все'||i.group===group);
-  const tiles=list.map(i=>{const c=i.change_pct; const good=c==null?null:(i.direction_good==='down'?c<0:c>0); const cls=c==null||Math.abs(c)<0.05?'flat':good?'up':'down';
+  const cards=items=>items.map(i=>{const c=i.change_pct; const good=c==null?null:(i.direction_good==='down'?c<0:c>0); const cls=c==null||Math.abs(c)<0.05?'flat':good?'up':'down';
     return `<div class="card kpi"><div class="n">${esc(i.name)}</div><div class="v">${fmt(i.value)} <span class="n">${esc(i.unit)}</span></div>
     <div class="ch ${cls}">${c==null?'сравнение недоступно':(c>0?'+':'')+c.toFixed(1)+'% к '+esc(i.prev_period)}</div>
     <div class="src">${esc(i.period)} · ${link(i.url,i.source)}${i.status&&i.status!=='verified'?' · <span class="nosrc">'+esc(ST[i.status]||i.status)+'</span>':''}</div></div>`}).join('');
@@ -141,20 +166,48 @@ function render(){
   const summary=[['metrics','Показатели',D.indicators],['risks','Индикаторы риска',D.warnings],
     ['radar','Возможности',D.opportunities],['events','События',D.events||[]],['plan','Действия',D.actions]]
     .map(([id,label,items])=>`<a class="card" href="#${id}">${label} ↗<b>${items.length}</b></a>`).join('');
+  const entry=(label,text,extra='')=>`<div class="entry"><div class="muted">${label}</div><p>${text}</p>${extra}</div>`;
+  const actions=D.actions.filter(x=>Number(x.horizon)===30).sort((a,b)=>Number(b.priority==='высокий')-Number(a.priority==='высокий'));
+  const priorities=actions.slice(0,3).map(x=>entry(esc(x.segment)+' · '+esc(x.priority)+' приоритет',esc(x.action),`<div class="muted">Результат · ${esc(x.kpi)}</div>`)).join('');
+  const signals=D.warnings.filter(x=>['red','yellow'].includes(x.level)).sort((a,b)=>Number(b.level==='red')-Number(a.level==='red')).slice(0,2)
+    .map(x=>entry(lt[x.level]+' · '+esc(x.period),link(x.url,x.indicator)+' · '+fmt(x.value),esc(x.mechanism))).join('');
+  const feed=Object.entries(sources).map(([name,src])=>`<section class="card"><h2>${esc(name)}</h2>
+    <div class="muted">Последний успешный сбор · ${esc(src.checked)}</div>
+    ${src.rows.map(r=>entry(esc(r.period||'Дата публикации не указана'),link(r.url,r.name)+(r.value!=null?' · <b>'+fmt(r.value)+' '+esc(r.unit)+'</b>':''))).join('')}</section>`).join('');
+  const headlines=Object.entries(sources).filter(([n])=>['Акимат','Новости БНС'].includes(n)).reverse()
+    .flatMap(([name,src])=>src.rows.map(r=>entry(esc(name)+' · собрано '+esc(src.checked),link(r.url,r.name)))).slice(0,3).join('');
+  const reportDate=r=>r.id.slice(6,8)+'.'+r.id.slice(4,6)+'.'+r.id.slice(0,4);
+  const changes=`<section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'Нет изменений'}</section>`;
   const panels={
-    overview: `<div class="grid summary">${summary}</div><section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'<div class="muted">—</div>'}</section>`,
-    metrics: filters+`<div class="grid kpis" style="margin-top:12px">${tiles||'<div class="empty">Показателей пока нет.</div>'}</div>`,
-    trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`,
+    overview: `<div class="grid summary">${summary}</div><div class="desk"><div class="grid">
+      <section class="card focus"><h2>Приоритеты на 30 дней</h2>${priorities||'Нет рекомендаций на этот период.'}<a class="jump" href="#plan">Весь план действий →</a></section>
+      <section class="card"><h2>Возможности роста</h2>${D.opportunities.slice(0,2).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
+      <div class="grid"><section class="card"><h2>Риски для проверки</h2>${signals||'<p>Нет отмеченных сигналов.</p>'}<a class="jump" href="#risks">Все индикаторы →</a></section>
+      <section class="card"><h2>Новые публикации</h2><div class="muted">До проверки аналитиком</div>${headlines||'<p>Нет публикаций.</p>'}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div></div>`,
+    daily: `<section class="card"><h2>Предварительные данные · ${esc(daily.day||'сбор ещё не выполнен')}</h2>
+      Показатели по РК. Для валют указана дата действия курса. Эти наблюдения ещё не прошли проверку Claude.
+      ${Object.entries(errors).map(([n,e])=>'<p class="down">'+esc(n)+' · '+esc(e)+'. Новых данных нет.</p>').join('')}</section>
+      <div class="grid two">${feed}</div>`,
+    sector: `<div class="grid kpis">${cards(D.indicators.filter(i=>i.group==='Банки'))||'Нет банковских показателей'}</div>`,
+    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button></div><section class="card"><div class="report"></div></section>`:'Пока нет исследований',
+    metrics: filters+`<div class="grid kpis" style="margin-top:12px">${cards(list)||'<div class="empty">Показателей пока нет.</div>'}</div>`,
+    trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`+changes,
     risks: `<section class="card"><h2>Риски и ранние сигналы</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
     radar: `<section class="card"><h2>Возможности роста</h2>${opp?`<table><tr><th>#</th><th>Возможность и сигнал</th><th>Сегмент и продукты</th><th class="r">A/B/C</th><th class="r">Итог</th><th>Уверенность</th></tr>${opp}</table><div class="src">A — привлекательность, B — подтверждённость, C — применимость продуктов; шкала 1–5, экспертная эвристика.</div>`:'<div class="muted">Нет данных.</div>'}</section>`,
     banks: `<section class="card"><h2>Условия конкурентов</h2>${comp?`<table><tr><th>Категория</th><th>Банк</th><th>Публичное условие</th><th></th><th>Проверено</th></tr>${comp}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
     events: `<section class="card"><h2>События мониторинга</h2>${evs?`<table><tr><th>Дата</th><th>Событие</th><th>Тип</th><th>Значимость</th><th></th></tr>${evs}</table>`:'<div class="muted">Новых событий нет.</div>'}</section>`,
     plan: `<section class="card"><h2>План действий на 30, 60 и 90 дней</h2>${act?`<table><tr><th>Действие</th><th>Основание</th><th>Сегмент</th><th>KPI</th><th>Приоритет</th></tr>${act}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
-    gaps: `<section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`
+    gaps: banner+`<section class="card"><h2>Проверка источников</h2>${esc(D.period)}<p>Подтверждено: ${fmt(D.verification.verified)} · Расхождения: ${fmt(D.verification.mismatch)} · Не найдено: ${fmt(D.verification.not_found)} · Устарело: ${fmt(D.verification.outdated)}</p></section><section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`
   };
   const links=pages.map(([id,label,path])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${label}</a>`).join('');
   app.innerHTML=`<nav id="sections" aria-label="Разделы"><div class="brand"><span>RBI</span>Kazakhstan</div>${links}</nav>
     <main><button id="menu" aria-controls="sections" aria-expanded="false">☰ Разделы</button>${head}${panels[page]}</main>`;
+  if($('#archive')){
+    const select=$('#archive');
+    select.onchange=()=>{$('.report').textContent=reports[select.value].body};
+    select.onchange();
+    $('#print').onclick=()=>window.print();
+  }
   const menu=$('#menu'), nav=$('#sections');
   menu.onclick=()=>{nav.classList.add('open');menu.setAttribute('aria-expanded','true');nav.querySelector('[aria-current]').focus()};
   const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()};

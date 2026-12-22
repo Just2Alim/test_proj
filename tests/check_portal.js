@@ -1,0 +1,26 @@
+// Smoke test the self-contained dashboard without network or browser dependencies.
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const html = fs.readFileSync('dashboard/build/index.html','utf8');
+const script = html.split('<script>')[1].split('</script>')[0];
+const app = {querySelectorAll:()=>[]};
+const archive = {value:0}, report={};
+const doc = {querySelector(s){
+  if(s==='#app')return app;
+  if(s==='#archive')return app.innerHTML?.includes('id="archive"') ? archive : null;
+  if(s==='.report')return report;
+  return {};
+}};
+const env = vm.createContext({document:doc,window:{scrollTo(){}},location:{search:'',hash:''}});
+vm.runInContext(script,env,{timeout:3000});
+const pages=vm.runInContext('pages.map(x=>x[0])',env);
+assert.equal(pages.length,12);
+for(const page of pages){
+  env.location.hash='#'+page;
+  vm.runInContext('render()',env,{timeout:3000});
+  assert.match(app.innerHTML,/<main>/);
+  assert.doesNotMatch(app.innerHTML,/undefined|\[object Object\]/);
+}
+if(vm.runInContext('DATA.reports.length',env))assert.ok(report.textContent.length);
+console.log('Portal views:', pages.length);

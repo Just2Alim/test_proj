@@ -386,6 +386,8 @@ def cmd_commit(a, g):
     inbox = P("data", "inbox", a.run)
     rows_in = rjson(os.path.join(inbox, "rows.json"), {})
     snap = rjson(os.path.join(inbox, "snapshot.json"))
+    if snap is not None and snap.get("region") != region():
+        die("Снимок относится к другому региону")
     t = now()
     added, dups, rejected, rej_msgs = {}, 0, 0, []
     before = {n: (sha(os.path.join(HIST, n + ".csv")), len(read_table(n)[1])) for n in TABLES}
@@ -428,6 +430,8 @@ def cmd_commit(a, g):
             restore(a.run)
             die("данные для дашборда не прошли проверку: " + " | ".join(probs[:10]))
         prev = rjson(LATEST)
+        if prev and prev.get("region") != region():
+            prev = None
         if lock["task"] == "monitoring" and prev:
             # мониторинг меняет только события и конкурентов; базой сравнения остаётся прошлое исследование
             ev = [f"Событие: {e.get('date','')} · {e.get('title','')}" for e in snap.get("events", [])
@@ -445,6 +449,8 @@ def cmd_commit(a, g):
             snap["changes"] = changes(prev, snap)
             if prev:
                 wjson(PREVIOUS, prev)
+        snap["weekly_updated"] = ((prev.get("weekly_updated") or prev.get("updated"))
+                                  if lock["task"] == "monitoring" and prev else iso(t))
         snap["updated"] = iso(t)
         snap["run_id"] = a.run
         wjson(LATEST, snap)
@@ -460,15 +466,15 @@ def cmd_commit(a, g):
                "runs_total": int(st.get("runs_total", 0)) + 1, "last_rejected": rej_msgs[:20]})
     wjson(STATUS, st)
     export_xlsx()
-    build_dashboard()
-    if os.path.exists(LOCK):
-        os.remove(LOCK)
     os.makedirs(P("data", "runs"), exist_ok=True)
     if os.path.isdir(inbox):
         dst = P("data", "runs", a.run)
         if os.path.exists(dst):
             shutil.rmtree(dst)
         shutil.move(inbox, dst)
+    build_dashboard()
+    if os.path.exists(LOCK):
+        os.remove(LOCK)
     csum = ",".join(f"{n}:{sha(os.path.join(HIST, n + '.csv'))}" for n in TABLES)
     log({"run_id": a.run, "задача": lock["task"], "начало": lock["started"], "окончание": iso(now()), "результат": result,
          "добавлено строк": json.dumps(added, ensure_ascii=False), "дублей пропущено": dups, "отклонено строк": rejected,
@@ -521,11 +527,23 @@ def cmd_warn(a, g):
 
 
 def build_dashboard():
+    from pathlib import Path
     tpl = open(P("dashboard", "template.html"), encoding="utf-8").read()
     data = rjson(LATEST) or {"region": region() or "[РЕГИОН]", "period": "", "updated": "",
                              "verification": {"verified": 0, "mismatch": 0, "not_found": 0, "outdated": 0},
                              "indicators": [], "warnings": [], "opportunities": [], "competitors": [], "actions": [],
                              "gaps": [], "changes": [], "events": []}
+    if data["region"] != region() or validate_snapshot(data):
+        die("Нужен корректный снимок для выбранного региона")
+    daily = rjson(P("data", "daily", "observations.json")) or {}
+    data["daily"] = daily if daily.get("region") == data["region"] else {}
+    data["reports"] = []
+    for report in sorted(Path(P("data", "runs")).glob("*-weekly/report.md"), reverse=True):
+        snapshot = report.with_name("snapshot.json")
+        if snapshot.exists() and rjson(str(snapshot)).get("region") == data["region"]:
+            data["reports"].append({"id": report.parent.name, "body": report.read_text(encoding="utf-8")})
+        if len(data["reports"]) >= 12:
+            break
     st = status()
     data["status"] = {k: st.get(k, "") for k in ("last_success", "last_attempt", "last_result", "last_error",
                                                   "consecutive_failures")}
@@ -534,8 +552,10 @@ def build_dashboard():
     i, j = tpl.index(start), tpl.index(end)
     html = tpl[:i + len(start)] + "\nconst DATA = " + blob + ";\n" + tpl[j:]
     os.makedirs(P("dashboard", "build"), exist_ok=True)
-    with open(P("dashboard", "build", "index.html"), "w", encoding="utf-8") as f:
-        f.write(html)
+    target = Path(P("dashboard", "build", "index.html"))
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(html, encoding="utf-8")
+    tmp.replace(target)
 
 
 def export_xlsx():
