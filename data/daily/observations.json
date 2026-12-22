@@ -65,19 +65,53 @@
    "rows": [
     {
      "name": "Промышленное производство за январь-ноябрь 2026 года выросло на 4,1%",
-     "url": "https://stat.gov.kz/ru/news/promyshlennoe-proizvodstvo-za-yanvar-noyabr-2026-goda-vyroslo-na-4-1/"
+     "url": "https://stat.gov.kz/ru/news/promyshlennoe-proizvodstvo-za-yanvar-noyabr-2026-goda-vyroslo-na-4-1/",
+     "period": "2026-12-22"
     },
     {
      "name": "Впервые поступившие на госслужбу сотрудники приняли присягу",
-     "url": "https://stat.gov.kz/ru/news/vpervye-postupivshie-na-gossluzhbu-sotrudniki-prinyali-prisyagu-/"
+     "url": "https://stat.gov.kz/ru/news/vpervye-postupivshie-na-gossluzhbu-sotrudniki-prinyali-prisyagu-/",
+     "period": "2026-12-22"
     },
     {
      "name": "165 тыс. единиц автотранспортных средств поставлено на учет в ноябре",
-     "url": "https://stat.gov.kz/ru/news/165-tys-edinits-avtotransportnykh-sredstv-postavleno-na-uchet-v-noyabre/"
+     "url": "https://stat.gov.kz/ru/news/165-tys-edinits-avtotransportnykh-sredstv-postavleno-na-uchet-v-noyabre/",
+     "period": "2026-12-21"
     },
     {
      "name": "Сотрудница Бюро стала обладателем номинации «Читающий государственный служащий»",
-     "url": "https://stat.gov.kz/ru/news/sotrudnitsa-byuro-stala-obladatelem-nominatsii-chitayushchiy-gosudarstvennyy-sluzhashchiy/"
+     "url": "https://stat.gov.kz/ru/news/sotrudnitsa-byuro-stala-obladatelem-nominatsii-chitayushchiy-gosudarstvennyy-sluzhashchiy/",
+     "period": "2026-12-21"
+    },
+    {
+     "name": "О выполнении строительных работ в январе-ноябре 2026 года",
+     "url": "https://stat.gov.kz/ru/news/o-vypolnenii-stroitelnykh-rabot-v-yanvare-noyabre-2026-goda/",
+     "period": "2026-12-18"
+    },
+    {
+     "name": "Количество сделок купли-продажи жилья увеличилось на 9,5%",
+     "url": "https://stat.gov.kz/ru/news/kolichestvo-sdelok-kupli-prodazhi-zhilya-uvelichilos-na-9-5-/",
+     "period": "2026-12-17"
+    },
+    {
+     "name": "Внешнеторговый оборот Казахстана вырос на 11,3%",
+     "url": "https://stat.gov.kz/ru/news/vneshnetorgovyy-oborot-kazakhstana-vyros-na-11-3/",
+     "period": "2026-12-17"
+    },
+    {
+     "name": "Как изменился Казахстан за 35 лет Независимости в цифрах",
+     "url": "https://stat.gov.kz/ru/news/kak-izmenilsya-kazakhstan-za-35-let-nezavisimosti-v-tsifrakh/",
+     "period": "2026-12-15"
+    },
+    {
+     "name": "Казахстан вошел в десятку мировых лидеров по открытости статистических данных",
+     "url": "https://stat.gov.kz/ru/news/kazakhstan-voshel-v-desyatku-mirovykh-liderov-po-otkrytosti-statisticheskikh-dannykh/",
+     "period": "2026-12-09"
+    },
+    {
+     "name": "ЮНФПА представил глобальный доклад «Народонаселение мира – 2026»",
+     "url": "https://stat.gov.kz/ru/news/yunfpa-predstavil-globalnyy-doklad-narodonaselenie-mira-2026/",
+     "period": "2026-12-09"
     }
    ]
   },
@@ -236,11 +270,134 @@
    },
    "previous": null,
    "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Промышленное производство за январь-ноябрь 2026 года выросло на 4,1%",
+    "url": "https://stat.gov.kz/ru/news/promyshlennoe-proizvodstvo-za-yanvar-noyabr-2026-goda-vyroslo-na-4-1/",
+    "period": "2026-12-22"
+   },
+   "previous": {
+    "name": "Промышленное производство за январь-ноябрь 2026 года выросло на 4,1%",
+    "url": "https://stat.gov.kz/ru/news/promyshlennoe-proizvodstvo-za-yanvar-noyabr-2026-goda-vyroslo-na-4-1/"
+   },
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Впервые поступившие на госслужбу сотрудники приняли присягу",
+    "url": "https://stat.gov.kz/ru/news/vpervye-postupivshie-na-gossluzhbu-sotrudniki-prinyali-prisyagu-/",
+    "period": "2026-12-22"
+   },
+   "previous": {
+    "name": "Впервые поступившие на госслужбу сотрудники приняли присягу",
+    "url": "https://stat.gov.kz/ru/news/vpervye-postupivshie-na-gossluzhbu-sotrudniki-prinyali-prisyagu-/"
+   },
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "165 тыс. единиц автотранспортных средств поставлено на учет в ноябре",
+    "url": "https://stat.gov.kz/ru/news/165-tys-edinits-avtotransportnykh-sredstv-postavleno-na-uchet-v-noyabre/",
+    "period": "2026-12-21"
+   },
+   "previous": {
+    "name": "165 тыс. единиц автотранспортных средств поставлено на учет в ноябре",
+    "url": "https://stat.gov.kz/ru/news/165-tys-edinits-avtotransportnykh-sredstv-postavleno-na-uchet-v-noyabre/"
+   },
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Сотрудница Бюро стала обладателем номинации «Читающий государственный служащий»",
+    "url": "https://stat.gov.kz/ru/news/sotrudnitsa-byuro-stala-obladatelem-nominatsii-chitayushchiy-gosudarstvennyy-sluzhashchiy/",
+    "period": "2026-12-21"
+   },
+   "previous": {
+    "name": "Сотрудница Бюро стала обладателем номинации «Читающий государственный служащий»",
+    "url": "https://stat.gov.kz/ru/news/sotrudnitsa-byuro-stala-obladatelem-nominatsii-chitayushchiy-gosudarstvennyy-sluzhashchiy/"
+   },
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "О выполнении строительных работ в январе-ноябре 2026 года",
+    "url": "https://stat.gov.kz/ru/news/o-vypolnenii-stroitelnykh-rabot-v-yanvare-noyabre-2026-goda/",
+    "period": "2026-12-18"
+   },
+   "previous": null,
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Количество сделок купли-продажи жилья увеличилось на 9,5%",
+    "url": "https://stat.gov.kz/ru/news/kolichestvo-sdelok-kupli-prodazhi-zhilya-uvelichilos-na-9-5-/",
+    "period": "2026-12-17"
+   },
+   "previous": null,
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Внешнеторговый оборот Казахстана вырос на 11,3%",
+    "url": "https://stat.gov.kz/ru/news/vneshnetorgovyy-oborot-kazakhstana-vyros-na-11-3/",
+    "period": "2026-12-17"
+   },
+   "previous": null,
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Как изменился Казахстан за 35 лет Независимости в цифрах",
+    "url": "https://stat.gov.kz/ru/news/kak-izmenilsya-kazakhstan-za-35-let-nezavisimosti-v-tsifrakh/",
+    "period": "2026-12-15"
+   },
+   "previous": null,
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Казахстан вошел в десятку мировых лидеров по открытости статистических данных",
+    "url": "https://stat.gov.kz/ru/news/kazakhstan-voshel-v-desyatku-mirovykh-liderov-po-otkrytosti-statisticheskikh-dannykh/",
+    "period": "2026-12-09"
+   },
+   "previous": null,
+   "delta": ""
+  },
+  {
+   "day": "2026-12-23",
+   "source": "Новости БНС",
+   "row": {
+    "name": "ЮНФПА представил глобальный доклад «Народонаселение мира – 2026»",
+    "url": "https://stat.gov.kz/ru/news/yunfpa-predstavil-globalnyy-doklad-narodonaselenie-mira-2026/",
+    "period": "2026-12-09"
+   },
+   "previous": null,
+   "delta": ""
   }
  ],
  "errors": {
   "BCC": "доступ отклонён"
  },
  "day": "2026-12-23",
- "checked_at": "2026-12-23T00:12+05:00"
+ "checked_at": "2026-12-23T00:32+05:00",
+ "fallbacks": {}
 }
