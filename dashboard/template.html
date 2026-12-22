@@ -250,7 +250,7 @@ function render(){
   const head=`<header><div><h1>${title} · ${esc(D.region)}</h1>
     <div class="stamp"><span>Анализ Claude · ${stamp(weekly,8)}</span>
     <a href="#daily">Сбор данных · ${checked}</a>
-    ${Object.keys(errors).length?'<a href="#daily">Недоступно источников: '+Object.keys(errors).length+'</a>':''}
+    ${Object.keys(errors).length?'<a href="#daily">Без обновления: '+Object.keys(errors).length+'</a>':''}
     ${daily.day && Date.now()-Date.parse(daily.checked_at||daily.day+'T07:00:00+05:00')>36*3600000?'<strong>Сбор задерживается</strong>':''}
     ${location.search.includes('offline=1')?'<strong>Открыта сохранённая копия</strong>':''}</div></div></header>`;
   const groups=['Все',...new Set(D.indicators.map(i=>i.group))];
@@ -286,11 +286,19 @@ function render(){
   const priorities=actions.slice(0,3).map(x=>entry(esc(x.segment)+' · '+esc(x.priority)+' приоритет',esc(x.action),`<div class="muted">Результат · ${esc(x.kpi)}</div>`)).join('');
   const signals=D.warnings.filter(x=>['red','yellow'].includes(x.level)).sort((a,b)=>Number(b.level==='red')-Number(a.level==='red')).slice(0,2)
     .map(x=>entry(lt[x.level]+' · '+esc(x.period),link(x.url,x.indicator)+' · '+fmt(x.value),esc(x.mechanism))).join('');
+  const unavailable=Object.keys(errors).map(name=>{
+    const archived=daily.archive?.[name];
+    const prior=sources[name];
+    const note=prior?'Последние данные ниже за '+esc(prior.checked)+'.':
+      archived?`В отчёте от ${esc(archived.checked)} указано: ${esc(archived.condition)} · ${link(archived.url,'Условия банка')}`:
+      'Подтверждённых данных для показа пока нет.';
+    return `<div class="entry"><b>${esc(archived?.bank||name)}</b> · Обновление не подтверждено. <p>${note}</p></div>`;
+  }).join('');
   const feed=Object.entries(sources).map(([name,src])=>`<section class="card"><h2>${esc(name)}</h2>
-    <div class="muted">Последний успешный сбор · ${esc(src.checked)}</div>
+    <div class="muted">Последний успешный сбор · ${esc(src.checked)}${daily.fallbacks?.[name]?' · резервный источник':''}</div>
     ${src.rows.map(r=>entry(esc(r.period||'Дата публикации не указана'),link(r.url,r.name)+(r.value!=null?' · <b>'+fmt(r.value)+' '+esc(r.unit)+'</b>':''))).join('')}</section>`).join('');
   const headlines=Object.entries(sources).filter(([n])=>['Акимат','Новости БНС'].includes(n)).reverse()
-    .flatMap(([name,src])=>src.rows.map(r=>entry(esc(name)+' · собрано '+esc(src.checked),link(r.url,r.name)))).slice(0,3).join('');
+    .flatMap(([name,src])=>src.rows.map(r=>entry(esc(name)+(r.period?' · '+esc(r.period):' · собрано '+esc(src.checked)),link(r.url,r.name)))).slice(0,3).join('');
   const reportDate=r=>r.id.slice(6,8)+'.'+r.id.slice(4,6)+'.'+r.id.slice(0,4);
   const changes=`<section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'Нет изменений'}</section>`;
   const currency=(sources['НБРК']?.rows||[]).map(r=>`<span><b>${esc(r.name)}</b> ${fmt(r.value)} ₸</span>`).join('');
@@ -303,7 +311,7 @@ function render(){
       <section class="card"><h2>Новые публикации</h2><div class="muted">До проверки аналитиком</div>${headlines||'<p>Нет публикаций.</p>'}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div></div>`,
     daily: `<section class="card"><h2>Предварительные данные · ${esc(daily.day||'сбор ещё не выполнен')}</h2>
       Показатели по РК. Для валют указана дата действия курса. Эти наблюдения ещё не прошли проверку Claude.
-      ${Object.entries(errors).map(([n,e])=>'<p class="down">'+esc(n)+' · '+esc(e)+'. Новых данных нет.</p>').join('')}</section>
+      ${unavailable}</section>
       <div class="grid two">${feed}</div>`,
     sector: `<div class="grid kpis">${cards(D.indicators.filter(i=>i.group==='Банки'))||'Нет банковских показателей'}</div>`,
     reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button></div><article class="report"></article>`:'Пока нет исследований',

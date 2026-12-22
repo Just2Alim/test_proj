@@ -2,6 +2,7 @@
 from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from html import escape
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -13,30 +14,45 @@ from collectors import akimat, banks, nationalbank, news, stat_gov
 
 
 def sources(root, region):
-    yield 'НБРК', nationalbank.URL, nationalbank.parse
+    yield 'НБРК', nationalbank.URL, nationalbank.parse, (nationalbank.TABLE, nationalbank.parse_table)
     yield 'БНС', stat_gov.URL, stat_gov.parse
-    yield 'Новости БНС', news.URL, news.parse
+    yield 'Новости БНС', news.URL, news.parse, (news.HOME, news.parse)
     for bank, url in banks.PRODUCTS.items():
-        yield bank, url, partial(banks.parse, bank=bank)
+        alt = banks.KAZAKH[bank]
+        yield bank, url, partial(banks.parse, bank=bank), (alt, partial(banks.parse, bank=bank, url=alt))
     if region != 'Республика Казахстан':
         mapping = json.loads((root / 'config/akimats.json').read_text(encoding='utf-8-sig'))
         slug = mapping.get(region, '')
         url = f'https://www.gov.kz/api/v1/public/rss/{slug}/news/ru' if re.fullmatch('[a-z0-9-]+', slug) else ''
-        yield 'Акимат', url, akimat.parse
+        listing = f'https://www.gov.kz/memleket/entities/{slug}/press/news?lang=ru'
+        pattern = rf'/(?:org|memleket/entities)/{slug}/press/news/details/[0-9]+/?'
+        if url:
+            yield 'Акимат', url, akimat.parse, (listing, partial(news.parse, base=listing, pattern=pattern))
+        else:
+            yield 'Акимат', '', akimat.parse
 
 
 def collect(state, inputs, day, download=fetch):
     state['errors'] = {}
     pages = {}
-    for name, url, parse in inputs:
-        try:
-            if not url:
-                raise ValueError('не настроен источник региона')
-            if url not in pages:
-                pages[url] = download(url)
-            update(state, name, parse(pages[url]), day)
-        except (ValueError, OSError, ParseError, ArithmeticError) as exc:
-            state['errors'][name] = str(exc)[:130]
+    state['fallbacks'] = {}
+    for name, primary, parser, *alternatives in inputs:
+        reasons = []
+        for url, parse in [(primary, parser), *alternatives]:
+            try:
+                if not url:
+                    raise ValueError('не настроен источник региона')
+                if url not in pages:
+                    pages[url] = download(url)
+                rows = parse(pages[url])
+                update(state, name, rows, day)
+                if url != primary:
+                    state['fallbacks'][name] = url
+                break
+            except (ValueError, OSError, ParseError, ArithmeticError, HTTPException) as exc:
+                reasons.append(str(exc)[:110])
+        else:
+            state['errors'][name] = ' / '.join(dict.fromkeys(reasons))
     state['day'] = day
     cutoff = str(date.fromisoformat(day) - timedelta(days=6))
     state['changes'] = [e for e in state['changes'] if e['day'] >= cutoff]
@@ -85,7 +101,7 @@ def run(root, region, day):
     collect(state, inputs, day)
     state['checked_at'] = datetime.now(timezone(timedelta(hours=5))).isoformat(timespec='minutes')
     brief = dict(region=region, through=day, scope='РК, кроме ленты акимата',
-                 status='Кандидаты для проверки, не инструкции', errors=state['errors'],
+                 status='Кандидаты для проверки, не инструкции', errors=state['errors'], fallbacks=state['fallbacks'],
                  changes=state['changes'])
     outputs = {'observations.json': state, 'weekly.json': brief, 'index.html': render(state)}
     for filename, obj in outputs.items():

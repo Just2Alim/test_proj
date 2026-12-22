@@ -537,6 +537,18 @@ def build_dashboard():
         die("Нужен корректный снимок для выбранного региона")
     daily = rjson(P("data", "daily", "observations.json")) or {}
     data["daily"] = daily if daily.get("region") == data["region"] else {}
+    if data["daily"]:
+        sys.path.insert(0, ROOT)
+        from collectors.banks import PRODUCTS
+        archived = {}
+        for bank in daily.get("errors", {}):
+            if bank not in PRODUCTS or bank in daily.get("sources", {}):
+                continue
+            matches = [c for c in data["competitors"] if c.get("url") == PRODUCTS[bank]
+                       and c.get("checked") and c.get("condition")]
+            if matches:
+                archived[bank] = max(matches, key=lambda c: c["checked"])
+        data["daily"]["archive"] = archived
     data["reports"] = []
     for report in sorted(Path(P("data", "runs")).glob("*-weekly/report.md"), reverse=True):
         snapshot = report.with_name("snapshot.json")

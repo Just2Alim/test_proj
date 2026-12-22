@@ -1,6 +1,8 @@
 import re
 from urllib.parse import urlsplit
 from urllib.request import urlopen
+from urllib.error import HTTPError
+from http.client import HTTPException
 from time import sleep
 
 
@@ -18,11 +20,17 @@ def fetch(url):
                 raw = response.read(3_000_001)
             if len(raw) > 3_000_000:
                 raise ValueError('слишком большой ответ')
-            page = raw.decode('utf-8-sig')
+            page = raw.decode(response.headers.get_content_charset() or 'utf-8-sig')
             if re.search(r'<title>\s*(Request Rejected|Access Denied|Just a moment)', page, re.I):
                 raise ValueError('доступ отклонён')
             return page
-        except (OSError, ValueError):
+        except HTTPError as exc:
+            if exc.code < 500 or attempt:
+                raise
+            sleep(2)
+        except LookupError as exc:
+            raise ValueError('неизвестная кодировка') from exc
+        except (OSError, HTTPException):
             if attempt:
                 raise
             sleep(2)
