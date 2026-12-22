@@ -583,7 +583,11 @@
     },
     "Потребкредиты": {
      "title": "Кредитование Потребительский кредит под залог недвижимости, ставка от 19,5% годовых. Подробнее",
-     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/kreditovanie/"
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/kreditovanie/",
+     "rates": [
+      "ГЭСВ от 20,0% до 35,0%"
+     ],
+     "checked": "2026-12-23"
     },
     "Новости": {
      "title": "Все новости",
