@@ -19,6 +19,7 @@
 Только стандартная библиотека Python; Excel-выгрузка создаётся, если доступен openpyxl.
 """
 import argparse, csv, datetime as dt, hashlib, io, json, os, re, shutil, subprocess, sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -223,7 +224,7 @@ def region():
     path = P("config", "region.md")
     if not os.path.exists(path):
         return ""
-    for line in open(path, encoding="utf-8"):
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
         m = re.match(r"\s*РЕГИОН\s*:\s*(.+)", line)
         if m:
             r = m.group(1).strip()
@@ -527,8 +528,7 @@ def cmd_warn(a, g):
 
 
 def build_dashboard():
-    from pathlib import Path
-    tpl = open(P("dashboard", "template.html"), encoding="utf-8").read()
+    tpl = Path(P("dashboard", "template.html")).read_text(encoding="utf-8")
     data = rjson(LATEST) or {"region": region() or "[РЕГИОН]", "period": "", "updated": "",
                              "verification": {"verified": 0, "mismatch": 0, "not_found": 0, "outdated": 0},
                              "indicators": [], "warnings": [], "opportunities": [], "competitors": [], "actions": [],
