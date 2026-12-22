@@ -53,6 +53,7 @@ jobs:
           mkdir _site
           cp dashboard/build/index.html _site/
           sha256sum _site/index.html | cut -d' ' -f1 > _site/version.txt
+          sed -i "s/__PORTAL_VERSION__/$(cat _site/version.txt)/g" _site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

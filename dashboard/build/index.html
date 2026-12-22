@@ -224,13 +224,12 @@ if(location.protocol==='https:'){
     if(document.hidden || Date.now()-lastCheck<60000)return;
     lastCheck=Date.now();
     try{
-      const res=await fetch('./index.html?check='+lastCheck,{cache:'no-store'});
+      const res=await fetch('./version.txt?check='+lastCheck,{cache:'no-store'});
       if(!res.ok)return;
-      const html=await res.text();
-      const next=html.match(/<script>([\s\S]*?)<\/script>/);
-      if(next && next[1].includes('/*DATA-END*/') && next[1].replace(/\r/g,'')!==document.scripts[0].textContent){
+      const next=(await res.text()).trim();
+      if(/^[a-f0-9]{64}$/.test(next) && next!=='__PORTAL_VERSION__' && new URL(location.href).searchParams.get('v')!==next){
         const url=new URL(location.href);
-        url.searchParams.set('v',lastCheck);
+        url.searchParams.set('v',next);
         location.replace(url);
       }
     }catch{ /* Keep the current page available during outages. */ }
