@@ -22,5 +22,13 @@ for(const page of pages){
   assert.match(app.innerHTML,/<main>/);
   assert.doesNotMatch(app.innerHTML,/undefined|\[object Object\]/);
 }
-if(vm.runInContext('DATA.reports.length',env))assert.ok(report.textContent.length);
+if(vm.runInContext('DATA.reports.length',env)){
+  for(let i=0;i<vm.runInContext('DATA.reports.length',env);i++){
+    archive.value=i;
+    archive.onchange();
+    assert.match(report.innerHTML,/<table>/);
+    assert.match(report.innerHTML,/id="part-11"/);
+    assert.doesNotMatch(report.innerHTML,/config\/region|collect_since|weekly|run_id|\|---|<script/i);
+  }
+}
 console.log('Portal views:', pages.length);

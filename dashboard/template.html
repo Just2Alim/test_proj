@@ -80,7 +80,51 @@ section{margin-top:16px}
 .stamp{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);margin-top:8px}
 .stamp strong{color:var(--warn)}
 .focus{border-left:4px solid var(--acc)}
-.report{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+.report{font-size:16px;line-height:1.62;overflow-wrap:anywhere;min-width:0}
+.report .cover{padding:clamp(18px,3vw,42px);background:linear-gradient(112deg,#093b40,#12685f);color:white;border-radius:14px}
+.cover>div{letter-spacing:.12em;font-size:13px;font-weight:600;color:#acf2de}
+.report .cover h2{font-size:clamp(24px,2.2vw,36px);line-height:1.2;margin:14px 0 6px}
+.cover strong{font-size:19px}.cover p{max-width:90ch}.cover small{color:#c6e6e2}
+.report section{background:var(--card);padding:clamp(14px,2vw,30px);border:1px solid var(--line);border-radius:12px;scroll-margin-top:74px}
+.report section h2{display:flex;align-items:center;gap:12px;font-size:20px;line-height:1.3}
+.report h2 span{color:var(--acc);font-size:15px;font-variant-numeric:tabular-nums}
+.report p,.report li{max-width:105ch}
+.report ul,.report ol{padding-left:22px}
+.report a{text-underline-offset:3px}
+.report .sheet{overflow:auto;margin:14px 0}
+.report table{min-width:800px;line-height:1.45}
+.report th,.report td{padding:11px;overflow-wrap:anywhere}
+.report th{background:var(--bg);color:var(--ink)}
+.report tr:nth-child(even){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.report .mark{display:inline-block;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:.035em;background:color-mix(in srgb,currentColor 12%,transparent)}
+.fact{color:var(--acc)}.insight{color:light-dark(#2457ad,#93beff)}.hypothesis{color:var(--warn)}.advice{color:var(--up)}
+.report{color-scheme:light dark}
+.report .takeaway{padding:12px 15px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.product{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;background:var(--bg);border-radius:10px;padding:16px}
+.product dt{font-size:13px;color:var(--muted)}.product dd{margin:0;font-weight:550}
+.contents{position:sticky;top:0;z-index:2;display:flex;gap:8px;padding:10px 0;background:var(--bg)}
+.contents select,.contents button{font:inherit;font-size:14px;padding:9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.contents select{min-width:0;flex:1}.contents button{white-space:nowrap}
+#print{background:#10695e;color:white}
+@page{size:A4 portrait;margin:14mm 12mm 15mm}
+@media print{
+  :root{--bg:#f3f6f7;--ink:#18252f;--card:white;--muted:#475866;--line:#cfdadb;--acc:#075e58;--up:#176632;--warn:#885000}
+  .contents,#menu,nav,header,.reportTools{display:none!important}
+  .wrap,main,main section.card{display:block;padding:0!important;overflow:visible!important}
+  .report{color-scheme:light;font-size:10pt;line-height:1.42;print-color-adjust:exact}
+  .report .cover{background:#104d48;padding:6mm;break-inside:avoid}
+  .report section{margin:5mm 0 0;padding:0;border:none}
+  .report h2{break-after:avoid;font-size:14pt!important}
+  .report .sheet{overflow:visible;margin:2mm 0}
+  .report table{min-width:0;width:100%;table-layout:fixed;font-size:8pt;line-height:1.28}
+  .report th,.report td{padding:1.2mm;hyphens:auto;overflow-wrap:anywhere}
+  .report tr,.report li,.takeaway,.product{break-inside:avoid}
+  .report section:last-child li{font-size:8pt;margin:0 0 2mm}
+  .report section:last-child a::after{content:"  " attr(href);color:#445568;font-size:7.5pt;overflow-wrap:anywhere}
+  .report thead{display:table-header-group}
+  .product{grid-template-columns:repeat(3,1fr);gap:2mm;font-size:9pt}
+  .product dt,.report .mark{font-size:8pt}
+}
 .reportTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .reportTools button,.reportTools select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;max-width:100%;cursor:pointer}
 @media(max-width:1100px){.desk{grid-template-columns:1fr}}
@@ -125,6 +169,73 @@ const pages = [
   ['gaps','Ограничения','M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM12 8v5m0 3v.2']
 ];
 let group='Все';
+function reportHTML(report,region,date){
+  const titles=['Краткое резюме','Макроэкономика','Банковский сектор','Конкуренты','Экономические новости','Возможности роста','Риски','План на 30, 60 и 90 дней','Изменения за период','Ограничения данных','Источники'];
+  const tags={'ФАКТ':'fact','ВЫВОД':'insight','РЕКОМЕНДАЦИЯ':'advice','ГИПОТЕЗА':'hypothesis'};
+  function inline(text){
+    const token=/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/[^\s<>\])]+|\*\*(.+?)\*\*|\[(ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]/g;
+    let pos=0,out='';
+    for(const m of text.matchAll(token)){
+      out+=esc(text.slice(pos,m.index));
+      if(m[4])out+='<span class="mark '+tags[m[4]]+'">'+m[4]+'</span>';
+      else if(m[3])out+='<b>'+esc(m[3])+'</b>';
+      else{
+        const url=m[2]||m[0].replace(/[.,;]+$/,'');
+        out+=link(url,m[1]||url.split('/')[2]+' ↗');
+      }
+      pos=m.index+m[0].length;
+    }
+    return out+esc(text.slice(pos));
+  }
+  const lines=report.body.replace(/\r/g,'').split('\n').map(x=>x.trim());
+  const period=lines.find(x=>x.startsWith('Период анализа:'))||'';
+  const context=lines.find(x=>x.startsWith('Прошлое исследование'))?.replace(/\s*\((?:weekly|\d{8}-\d{6}-weekly|`collect_since`)\)/g,'')||'';
+  const toc=[],body=[];
+  let section=0,list='';
+  function closeList(){if(list)body.push('</'+list+'>');list=''}
+  const cells=line=>line.slice(1).replace(/\|$/,'').split('|').map(x=>x.trim());
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].replace(/\s*\(прошлый запуск \d{8}-\d{6}-weekly[^)]*\)/g,'');
+    const heading=line.match(/^##\s+(?:(\d+)\.\s*)?(.+)/);
+    if(heading){
+      closeList();
+      if(section)body.push('</section>');
+      section++;
+      const title=esc((heading[1] && titles[Number(heading[1])-1])||heading[2]);
+      const num=String(section).padStart(2,'0');
+      toc.push('<option value="part-'+section+'">'+num+' · '+title+'</option>');
+      const note=heading[2].match(/\(([^()]*?(?:\d{4}|эвристики)[^()]*)\)$/);
+      body.push('<section id="part-'+section+'" tabindex="-1"><h2><span>'+num+'</span>'+title+'</h2>'+(note?'<p class="muted">'+esc(note[1])+'</p>':''));
+      continue;
+    }
+    if(!section || !line || /^---+$/.test(line)){closeList();continue}
+    if(line.startsWith('|') && /^\|\s*:?-{2}/.test(lines[i+1]||'')){
+      closeList();
+      const heads=cells(line), rows=[];
+      i++;
+      while(lines[i+1]?.startsWith('|'))rows.push(cells(lines[++i]));
+      if(heads.length>8){
+        for(const row of rows)body.push('<dl class="product">'+heads.map((h,j)=>'<div><dt>'+esc(h)+'</dt><dd>'+inline(row[j]||'—')+'</dd></div>').join('')+'</dl>');
+      }else{
+        body.push('<div class="sheet" tabindex="0"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+          rows.map(row=>'<tr>'+row.map(v=>'<td>'+inline(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+      }
+      continue;
+    }
+    const kind=/^[-*] /.test(line)?'ul':/^\d+\. /.test(line)?'ol':'';
+    if(kind!==list){closeList();list=kind;if(kind)body.push('<'+kind+'>')}
+    const text=line.replace(/^(?:[-*]|\d+\.)\s+/,'');
+    const highlight=/^\[(ВЫВОД|РЕКОМЕНДАЦИЯ)\]/.test(text)?' class="takeaway"':'';
+    const el=kind?'li':'p';
+    body.push('<'+el+highlight+'>'+inline(text)+'</'+el+'>');
+  }
+  closeList();
+  if(section)body.push('</section>');
+  else body.push('<p>'+esc(report.body)+'</p>');
+  return '<div class="cover" id="report-top"><div>RBI KZ &nbsp; / &nbsp; '+esc(date)+'</div><h2>Банковский рынок и экономика</h2><strong>'+esc(region)+'</strong><p>'+esc(period)+'</p><small>Подготовлено с помощью Claude по открытым источникам</small></div>'+
+    '<div class="contents"><select aria-label="Оглавление" id="contents"><option value="report-top">Оглавление · к началу</option>'+toc.join('')+'</select><button id="topReport">↑ К началу</button></div>'+(context?'<p class="muted">'+esc(context)+'</p>':'')+body.join('');
+}
+
 function render(){
   const D=DATA, app=$('#app');
   const [page,title]=pages.find(([id])=>location.hash==='#'+id)||pages[0];
@@ -195,7 +306,7 @@ function render(){
       ${Object.entries(errors).map(([n,e])=>'<p class="down">'+esc(n)+' · '+esc(e)+'. Новых данных нет.</p>').join('')}</section>
       <div class="grid two">${feed}</div>`,
     sector: `<div class="grid kpis">${cards(D.indicators.filter(i=>i.group==='Банки'))||'Нет банковских показателей'}</div>`,
-    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button></div><section class="card"><div class="report"></div></section>`:'Пока нет исследований',
+    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button></div><article class="report"></article>`:'Пока нет исследований',
     metrics: filters+`<div class="grid kpis" style="margin-top:12px">${cards(list)||'<div class="empty">Показателей пока нет.</div>'}</div>`,
     trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`+changes,
     risks: `<section class="card"><h2>Риски и ранние сигналы</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
@@ -210,7 +321,14 @@ function render(){
     <main><button id="menu" aria-controls="sections" aria-expanded="false">☰ Разделы</button>${head}${panels[page]}</main>`;
   if($('#archive')){
     const select=$('#archive');
-    select.onchange=()=>{$('.report').textContent=reports[select.value].body};
+    select.onchange=()=>{
+      const current=reports[select.value];
+      const article=$('.report');
+      article.innerHTML=reportHTML(current,D.region,reportDate(current));
+      const contents=$('#contents');
+      contents.onchange=()=>document.getElementById(contents.value).scrollIntoView();
+      $('#topReport').onclick=()=>{contents.selectedIndex=0; window.scrollTo(0,0)};
+    };
     select.onchange();
     $('#print').onclick=()=>window.print();
   }
