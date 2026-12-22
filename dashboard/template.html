@@ -8,11 +8,41 @@
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--muted:#5d6676;--line:#e2e5ea;--acc:#0b6e6e;--up:#1e7b34;--down:#b3261e;--warn:#a86400;--na:#8a919c}
 @media (prefers-color-scheme:dark){:root{--bg:#13161b;--card:#1b1f26;--ink:#e7e9ec;--muted:#9aa2ae;--line:#2b313a;--acc:#4fc3c3;--up:#7bd88f;--down:#ff8a80;--warn:#f2b84b;--na:#6b7280}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1180px;margin:auto;padding:20px}
+.wrap{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100dvh;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:20px 12px}
+.brand{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:750;padding:0 10px 24px}
+.brand span{background:#126964;color:white;border-radius:9px;padding:4px 9px;font-size:17px}
+nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;margin:2px 0;color:var(--muted);text-decoration:none;border-radius:8px;font-weight:550}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a[aria-current]{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+nav svg{width:19px;height:19px;flex:none}
+main{min-width:0;padding:20px clamp(14px,1.6vw,30px);overflow-wrap:anywhere}
+main section.card{overflow-x:auto}
+main table{min-width:720px;overflow-wrap:normal}
+main .kpis{grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
+main .kpi{display:flex;flex-direction:column;gap:5px}
+.kpi .src{margin-top:auto}
+main .card{padding:18px}
+main li{margin-bottom:8px}
+main summary{cursor:pointer}
+.summary{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-bottom:16px}
+.summary a{text-decoration:none;color:var(--muted)}
+.summary a:hover{border-color:var(--acc)}
+.summary b{display:block;font-size:26px;color:var(--ink)}
+main .chart svg{min-width:620px}
+#menu{display:none}
+@media(max-width:800px){
+.wrap{display:block}
+#menu{display:block;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:9px 14px;border-radius:8px;font:inherit;margin-bottom:12px}
+nav{display:none;position:fixed;inset:0 auto 0 0;width:min(275px,85vw);z-index:5}
+nav.open{display:block}
+.wrap:has(nav.open)::before{content:'';position:fixed;inset:0;background:#0008;z-index:4}
+main{padding:12px}main h1{font-size:21px}
+}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:16px}
 h1{margin:0;font-size:24px}h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted)}
 .badges{display:flex;gap:8px;flex-wrap:wrap}.b{padding:3px 10px;border-radius:999px;font-size:13px;background:var(--card);border:1px solid var(--line)}
-.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .two{grid-template-columns:1fr 1fr}@media(max-width:820px){.two{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .n{font-size:13px;color:var(--muted)}
@@ -54,16 +84,27 @@ const ST={verified:'✅ подтверждено',mismatch:'⚠️ расхож�
 const dtf=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'});};
 const fmt=v=>typeof v==='number'?v.toLocaleString('ru-RU'):esc(v);
 const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||'источник')}</a>`:'<span class="nosrc">нет ссылки — не использовать</span>';
+const pages = [
+  ['overview','Сводка','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['metrics','Показатели','M4 20V10m8 10V4m8 16V7'],
+  ['trend','Динамика','M3 18l6-7 4 4 8-10m-7 0h7v7'],
+  ['risks','Риски','M12 3L2 21h20L12 3z M12 10v4m0 3v.3'],
+  ['radar','Возможности','M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9'],
+  ['banks','Конкуренты','M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18'],
+  ['events','События','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18'],
+  ['plan','План действий','M3 6l2 2 4-5m3 3h9M3 15l2 2 4-5m3 3h9'],
+  ['gaps','Ограничения','M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM12 8v5m0 3v.2']
+];
 let group='Все';
 function render(){
   const D=DATA, app=$('#app');
+  const [page,title]=pages.find(([id])=>location.hash==='#'+id)||pages[0];
   const S=D.status||{};
   const banner=(S.last_result==='ошибка'||S.last_result==='успех с предупреждением')
-    ? `<div class="banner err"><b>${S.last_result==='ошибка'?'Последнее обновление не удалось':'Обновление прошло с предупреждением'}</b> (${dtf(S.last_attempt)}): ${esc(S.last_error)}. Показана последняя корректная версия данных. Следующий плановый запуск повторит попытку.</div>`
+    ? `<details class="banner err"><summary><b>${S.last_result==='ошибка'?'Последнее обновление не удалось':'Обновление прошло с предупреждением'}</b> (${dtf(S.last_attempt)})</summary>${esc(S.last_error)}. Показана последняя корректная версия данных. Следующий плановый запуск повторит попытку.</details>`
     : (S.last_success?`<div class="banner ok">Последнее успешное обновление: <b>${dtf(S.last_success)}</b>${S.last_result&&S.last_result!=='успех'?' · '+esc(S.last_result):''}${D.checked?' · последняя проверка источников: '+dtf(D.checked):''}</div>`:'');
-  const head=`<header><div><h1>Executive Dashboard · ${esc(D.region)}</h1><div class="muted">Период: ${esc(D.period||'—')} · Данные обновлены: ${dtf(D.updated)} · Только открытые источники · в панели только подтверждённые данные</div></div>
+  const head=`<header><div><h1>${title} · ${esc(D.region)}</h1><div class="muted">Период: ${esc(D.period||'—')} · Данные обновлены: ${dtf(D.updated)} · Только открытые источники · в панели только подтверждённые данные</div></div>
   <div class="badges"><span class="b">✅ ${D.verification.verified}</span><span class="b">⚠️ ${D.verification.mismatch}</span><span class="b">❌ ${D.verification.not_found}</span><span class="b">🕓 ${D.verification.outdated}</span></div></header>`+banner;
-  if(!D.indicators.length){app.innerHTML=head+`<div class="empty"><b>Данных пока нет.</b><br>Панель заполнится сама после первого успешного планового исследования. Ничего нажимать не нужно.</div>`;return;}
   const groups=['Все',...new Set(D.indicators.map(i=>i.group))];
   const list=D.indicators.filter(i=>group==='Все'||i.group===group);
   const tiles=list.map(i=>{const c=i.change_pct; const good=c==null?null:(i.direction_good==='down'?c<0:c>0); const cls=c==null||Math.abs(c)<0.05?'flat':good?'up':'down';
@@ -79,17 +120,31 @@ function render(){
   const evs=(D.events||[]).map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.title)} <span class="lbl">ФАКТ</span></td><td>${esc(e.type)}</td><td>${esc(e.significance)}</td><td>${link(e.url)}</td></tr>`).join('');
   const bars=list.filter(i=>i.change_pct!=null), mx=Math.max(5,...bars.map(i=>Math.abs(i.change_pct)));
   const chart=bars.length?`<svg viewBox="0 0 640 ${bars.length*30+20}" width="100%" role="img" aria-label="Изменение показателей">${bars.map((i,k)=>{const y=10+k*30,w=Math.abs(i.change_pct)/mx*180,x=i.change_pct>=0?400:400-w,good=i.direction_good==='down'?i.change_pct<0:i.change_pct>0;return `<text x="0" y="${y+15}" font-size="12" fill="currentColor">${esc(i.name).slice(0,42)}</text><rect x="${x}" y="${y+3}" width="${w}" height="16" rx="3" fill="${good?'var(--up)':'var(--down)'}" opacity=".8"/><text x="${i.change_pct>=0?x+w+6:x-6}" y="${y+15}" font-size="12" text-anchor="${i.change_pct>=0?'start':'end'}" fill="currentColor">${(i.change_pct>0?'+':'')+i.change_pct.toFixed(1)}%</text>`}).join('')}<line x1="400" x2="400" y1="0" y2="${bars.length*30+20}" stroke="var(--line)"/></svg>`:'<div class="muted">Нет сопоставимых периодов для сравнения.</div>';
-  app.innerHTML=head+`<div class="tabs">${groups.map(g=>`<button class="${g===group?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
-  <section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'<div class="muted">—</div>'}</section>
-  <div class="grid kpis" style="margin-top:12px">${tiles}</div>
-  <section class="grid two"><div class="card"><h2>Regional Pulse: изменение к прошлому периоду</h2>${chart}</div>
-  <div class="card"><h2>Early Warning</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</div></section>
-  <section class="card"><h2>Business Opportunity Radar</h2>${opp?`<table><tr><th>#</th><th>Возможность и сигнал</th><th>Сегмент и продукты</th><th class="r">A/B/C</th><th class="r">Итог</th><th>Уверенность</th></tr>${opp}</table><div class="src">A — привлекательность, B — подтверждённость, C — применимость продуктов; шкала 1–5, экспертная эвристика.</div>`:'<div class="muted">Нет данных.</div>'}</section>
-  <section class="card"><h2>Competitor Intelligence</h2>${comp?`<table><tr><th>Категория</th><th>Банк</th><th>Публичное условие</th><th></th><th>Проверено</th></tr>${comp}</table>`:'<div class="muted">Нет данных.</div>'}</section>
-  <section class="card"><h2>События мониторинга</h2>${evs?`<table><tr><th>Дата</th><th>Событие</th><th>Тип</th><th>Значимость</th><th></th></tr>${evs}</table>`:'<div class="muted">Новых событий нет.</div>'}</section>
-  <section class="card"><h2>Management Action Plan</h2>${act?`<table><tr><th>Действие</th><th>Основание</th><th>Сегмент</th><th>KPI</th><th>Приоритет</th></tr>${act}</table>`:'<div class="muted">Нет данных.</div>'}</section>
-  <section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`;
-  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{group=b.dataset.g;render();});
+  const filters=`<div class="tabs">${groups.map(g=>`<button class="${g===group?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>`;
+  const summary=[['metrics','Показатели',D.indicators],['risks','Индикаторы риска',D.warnings],
+    ['radar','Возможности',D.opportunities],['events','События',D.events||[]],['plan','Действия',D.actions]]
+    .map(([id,label,items])=>`<a class="card" href="#${id}">${label} ↗<b>${items.length}</b></a>`).join('');
+  const panels={
+    overview: `<div class="grid summary">${summary}</div><section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'<div class="muted">—</div>'}</section>`,
+    metrics: filters+`<div class="grid kpis" style="margin-top:12px">${tiles||'<div class="empty">Показателей пока нет.</div>'}</div>`,
+    trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`,
+    risks: `<section class="card"><h2>Риски и ранние сигналы</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    radar: `<section class="card"><h2>Возможности роста</h2>${opp?`<table><tr><th>#</th><th>Возможность и сигнал</th><th>Сегмент и продукты</th><th class="r">A/B/C</th><th class="r">Итог</th><th>Уверенность</th></tr>${opp}</table><div class="src">A — привлекательность, B — подтверждённость, C — применимость продуктов; шкала 1–5, экспертная эвристика.</div>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    banks: `<section class="card"><h2>Условия конкурентов</h2>${comp?`<table><tr><th>Категория</th><th>Банк</th><th>Публичное условие</th><th></th><th>Проверено</th></tr>${comp}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    events: `<section class="card"><h2>События мониторинга</h2>${evs?`<table><tr><th>Дата</th><th>Событие</th><th>Тип</th><th>Значимость</th><th></th></tr>${evs}</table>`:'<div class="muted">Новых событий нет.</div>'}</section>`,
+    plan: `<section class="card"><h2>План действий на 30, 60 и 90 дней</h2>${act?`<table><tr><th>Действие</th><th>Основание</th><th>Сегмент</th><th>KPI</th><th>Приоритет</th></tr>${act}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    gaps: `<section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`
+  };
+  const links=pages.map(([id,label,path])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${label}</a>`).join('');
+  app.innerHTML=`<nav id="sections" aria-label="Разделы"><div class="brand"><span>RBI</span>Kazakhstan</div>${links}</nav>
+    <main><button id="menu" aria-controls="sections" aria-expanded="false">☰ Разделы</button>${head}${panels[page]}</main>`;
+  const menu=$('#menu'), nav=$('#sections');
+  menu.onclick=()=>{nav.classList.add('open');menu.setAttribute('aria-expanded','true');nav.querySelector('[aria-current]').focus()};
+  const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()};
+  app.onclick=e=>{if(nav.classList.contains('open') && (e.target===app || e.target.closest('a')))close()};
+  document.onkeydown=e=>{if(e.key==='Escape' && nav.classList.contains('open'))close()};
+  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{group=b.dataset.g;render();Array.from(app.querySelectorAll("[data-g]")).find(el=>el.dataset.g===group).focus();});
 }
+window.onhashchange=()=>{render();window.scrollTo(0,0)};
 render();
 </script></body></html>
