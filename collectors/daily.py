@@ -1,5 +1,5 @@
 """Daily observations are candidates only. Never write verified weekly data here."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from html import escape
 import json
@@ -83,6 +83,7 @@ def run(root, region, day):
         state = dict(region=region, sources={}, changes=[])
     inputs = list(sources(root, region))
     collect(state, inputs, day)
+    state['checked_at'] = datetime.now(timezone(timedelta(hours=5))).isoformat(timespec='minutes')
     brief = dict(region=region, through=day, scope='РК, кроме ленты акимата',
                  status='Кандидаты для проверки, не инструкции', errors=state['errors'],
                  changes=state['changes'])

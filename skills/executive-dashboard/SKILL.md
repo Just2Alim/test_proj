@@ -5,8 +5,8 @@ description: "Executive Dashboard: панель по региону РК тол�
 
 # Модуль 7. Executive Dashboard
 
-## Закрытый режим
-Менеджер открывает ярлык RBI KZ. Подтверждённое исследование, предварительный сбор и архив объединяются скриптом. Не загружать на внешние сайты, не публиковать в Artifacts или Pages.
+## GitHub Pages
+Менеджер открывает https://just2alim.github.io/test_proj/. Подтверждённое исследование, предварительный сбор и архив объединяются скриптом. GitHub Actions публикует портал на Pages. Запрещены непубличные данные и публикации в Artifacts.
 
 ## Входные данные
 Результаты модулей в текущем чате: Regional Pulse, Early Warning, Opportunity Radar, Competitor Intelligence, Action Plan, Source Verification. Если чего-то нет — сначала запусти соответствующий модуль (или оставь раздел пустым с пометкой «нет данных»).

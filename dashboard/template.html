@@ -67,6 +67,9 @@ td.r{text-align:right;font-variant-numeric:tabular-nums}
 .banner.err{border-color:var(--down);color:var(--down)}.banner.ok{border-color:var(--up)}
 .lbl{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--line);color:var(--muted)}
 section{margin-top:16px}
+.rates{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;font-size:14px;font-variant-numeric:tabular-nums}
+.rates a{text-decoration:none;font-weight:650}
+.rates .muted{font-size:13px}
 .desk{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
 .desk>*{min-width:0}
 .entry{padding:13px 0;border-top:1px solid var(--line)}
@@ -131,12 +134,13 @@ function render(){
     : (S.last_success?`<div class="banner ok">Последнее успешное обновление: <b>${dtf(S.last_success)}</b>${S.last_result&&S.last_result!=='успех'?' · '+esc(S.last_result):''}${D.checked?' · последняя проверка источников: '+dtf(D.checked):''}</div>`:'');
   const daily=D.daily||{}, sources=daily.sources||{}, errors=daily.errors||{}, reports=D.reports||[];
   const weekly=D.weekly_updated||D.updated;
+  const checked=daily.checked_at?new Date(daily.checked_at).toLocaleString('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'})+' (КЗ)':esc(daily.day||'нет данных');
   const stamp=(v,days)=>!v?'нет данных':Date.now()-Date.parse(v)>days*86400000?`<strong>${dtf(v)} · требуется обновление</strong>`:dtf(v);
   const head=`<header><div><h1>${title} · ${esc(D.region)}</h1>
     <div class="stamp"><span>Анализ Claude · ${stamp(weekly,8)}</span>
-    <a href="#daily">Сбор данных · ${esc(daily.day||'нет данных')}</a>
+    <a href="#daily">Сбор данных · ${checked}</a>
     ${Object.keys(errors).length?'<a href="#daily">Недоступно источников: '+Object.keys(errors).length+'</a>':''}
-    ${daily.day && Date.now()-Date.parse(daily.day+'T07:00:00+05:00')>36*3600000?'<strong>Сбор задерживается</strong>':''}
+    ${daily.day && Date.now()-Date.parse(daily.checked_at||daily.day+'T07:00:00+05:00')>36*3600000?'<strong>Сбор задерживается</strong>':''}
     ${location.search.includes('offline=1')?'<strong>Открыта сохранённая копия</strong>':''}</div></div></header>`;
   const groups=['Все',...new Set(D.indicators.map(i=>i.group))];
   const list=D.indicators.filter(i=>group==='Все'||i.group===group);
@@ -178,8 +182,10 @@ function render(){
     .flatMap(([name,src])=>src.rows.map(r=>entry(esc(name)+' · собрано '+esc(src.checked),link(r.url,r.name)))).slice(0,3).join('');
   const reportDate=r=>r.id.slice(6,8)+'.'+r.id.slice(4,6)+'.'+r.id.slice(0,4);
   const changes=`<section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'Нет изменений'}</section>`;
+  const currency=(sources['НБРК']?.rows||[]).map(r=>`<span><b>${esc(r.name)}</b> ${fmt(r.value)} ₸</span>`).join('');
+  const fx=currency?`<div class="rates"><a href="#daily">Курсы НБРК</a>${currency}<span class="muted">на ${esc(sources['НБРК'].rows[0].period)} · предварительно</span></div>`:'';
   const panels={
-    overview: `<div class="grid summary">${summary}</div><div class="desk"><div class="grid">
+    overview: `${fx}<div class="grid summary">${summary}</div><div class="desk"><div class="grid">
       <section class="card focus"><h2>Приоритеты на 30 дней</h2>${priorities||'Нет рекомендаций на этот период.'}<a class="jump" href="#plan">Весь план действий →</a></section>
       <section class="card"><h2>Возможности роста</h2>${D.opportunities.slice(0,2).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
       <div class="grid"><section class="card"><h2>Риски для проверки</h2>${signals||'<p>Нет отмеченных сигналов.</p>'}<a class="jump" href="#risks">Все индикаторы →</a></section>
@@ -197,7 +203,7 @@ function render(){
     banks: `<section class="card"><h2>Условия конкурентов</h2>${comp?`<table><tr><th>Категория</th><th>Банк</th><th>Публичное условие</th><th></th><th>Проверено</th></tr>${comp}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
     events: `<section class="card"><h2>События мониторинга</h2>${evs?`<table><tr><th>Дата</th><th>Событие</th><th>Тип</th><th>Значимость</th><th></th></tr>${evs}</table>`:'<div class="muted">Новых событий нет.</div>'}</section>`,
     plan: `<section class="card"><h2>План действий на 30, 60 и 90 дней</h2>${act?`<table><tr><th>Действие</th><th>Основание</th><th>Сегмент</th><th>KPI</th><th>Приоритет</th></tr>${act}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
-    gaps: banner+`<section class="card"><h2>Проверка источников</h2>${esc(D.period)}<p>Подтверждено: ${fmt(D.verification.verified)} · Расхождения: ${fmt(D.verification.mismatch)} · Не найдено: ${fmt(D.verification.not_found)} · Устарело: ${fmt(D.verification.outdated)}</p></section><section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`
+    gaps: (!S.last_error?.includes('дашборд-артефакт не обновлён')?banner:'')+`<section class="card"><h2>Проверка источников</h2>${esc(D.period)}<p>Подтверждено: ${fmt(D.verification.verified)} · Расхождения: ${fmt(D.verification.mismatch)} · Не найдено: ${fmt(D.verification.not_found)} · Устарело: ${fmt(D.verification.outdated)}</p></section><section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`
   };
   const links=pages.map(([id,label,path])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${label}</a>`).join('');
   app.innerHTML=`<nav id="sections" aria-label="Разделы"><div class="brand"><span>RBI</span>Kazakhstan</div>${links}</nav>
