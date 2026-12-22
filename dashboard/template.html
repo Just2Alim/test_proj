@@ -217,4 +217,25 @@ function render(){
 }
 window.onhashchange=()=>{render();window.scrollTo(0,0)};
 render();
+// Recheck the published file on return and while the portal is open.
+if(location.protocol==='https:'){
+  let lastCheck=0;
+  async function refreshPortal(){
+    if(document.hidden || Date.now()-lastCheck<60000)return;
+    lastCheck=Date.now();
+    try{
+      const res=await fetch('./index.html?check='+lastCheck,{cache:'no-store'});
+      if(!res.ok)return;
+      const html=await res.text();
+      const next=html.match(/<script>([\s\S]*?)<\/script>/);
+      if(next && next[1].includes('/*DATA-END*/') && next[1].replace(/\r/g,'')!==document.scripts[0].textContent){
+        const url=new URL(location.href);
+        url.searchParams.set('v',lastCheck);
+        location.replace(url);
+      }
+    }catch{ /* Keep the current page available during outages. */ }
+  }
+  setInterval(refreshPortal, 600000);
+  document.addEventListener('visibilitychange',refreshPortal);
+}
 </script></body></html>
