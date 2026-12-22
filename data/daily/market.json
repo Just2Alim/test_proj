@@ -1,4 +1,5 @@
 {
+ "schema": 1,
  "day": "2026-12-23",
  "registry": "https://www.gov.kz/org/ardfm/financial-organizations/24?lang=ru",
  "registry_checked": "2026-12-23",
@@ -47,7 +48,6 @@
      "title": "Онлайн ипотека",
      "url": "https://alataucitybank.kz/ru/mortgage",
      "rates": [
-      "ГЭСВ 0 %",
       "ГЭСВ от 0,1% до 17,8%"
      ],
      "checked": "2026-12-23"
@@ -222,11 +222,7 @@
     },
     "Кредиты МСБ": {
      "title": "Кредиттер",
-     "url": "https://kmf.kz/kz/business/credits/",
-     "rates": [
-      "ЖТСМ 18,17%"
-     ],
-     "checked": "2026-12-23"
+     "url": "https://kmf.kz/kz/business/credits/"
     },
     "Цифровые сервисы": {
      "title": "Интернет-банк",
@@ -391,7 +387,7 @@
    "legal": "АО \"Народный Банк Казахстана\"",
    "checked": "2026-12-23",
    "links": {
-    "Карты": {
+    "Отделения": {
      "title": "Банк на карте",
      "url": "https://halykbank.kz/map/atm"
     },
@@ -399,8 +395,7 @@
      "title": "До 9 500 000 ₸ кредит без залога",
      "url": "https://halykbank.kz/credit/bez-zaloga",
      "rates": [
-      "ГЭСВ от 28,70% до 45,89%",
-      "ГЭСВ 0 %"
+      "ГЭСВ от 28,70% до 45,89%"
      ],
      "checked": "2026-12-23"
     },
@@ -426,13 +421,13 @@
      "title": "Депозиты",
      "url": "https://halykbank.kz/deposits"
     },
+    "Карты": {
+     "title": "Карты",
+     "url": "https://halykbank.kz/cards"
+    },
     "Зарплатные проекты": {
      "title": "Зарплатный проект",
      "url": "https://halykbank.kz/business/card/onlajn-zarplatnyj-proekt"
-    },
-    "Отделения": {
-     "title": "Банкоматы",
-     "url": "https://halykbank.kz/map/atm"
     },
     "Кредиты МСБ": {
      "title": "Кредиты",
@@ -586,17 +581,9 @@
      "title": "Зарплатный проект",
      "url": "https://www.shinhan.kz/ru/yuridicheskim-litsam/zarplatnyy-proekt/"
     },
-    "Кредиты МСБ": {
-     "title": "Юридическим лицам Кредитование, вклады и расчётно-кассовое обслуживание для бизнеса. Подробнее",
-     "url": "https://www.shinhan.kz/ru/yuridicheskim-litsam/"
-    },
     "Потребкредиты": {
      "title": "Кредитование Потребительский кредит под залог недвижимости, ставка от 19,5% годовых. Подробнее",
-     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/kreditovanie/",
-     "rates": [
-      "ГЭСВ от 20,0% до 35,0%"
-     ],
-     "checked": "2026-12-23"
+     "url": "https://www.shinhan.kz/ru/fizicheskim-litsam/kreditovanie/"
     },
     "Новости": {
      "title": "Все новости",
@@ -692,8 +679,8 @@
      "url": "https://www.vtb-bank.kz/smallbusiness/raschetno-kassovoe-obsluzhivanie/"
     },
     "Кредиты МСБ": {
-     "title": "Гарантии и аккредитивы для малого бизнеса",
-     "url": "https://www.vtb-bank.kz/smallbusiness/garantii-i-akkreditivy/garantii-i-akkreditivy-dlya-malogo-biznesa/"
+     "title": "Кредитование малого бизнеса",
+     "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/"
     },
     "Новости": {
      "title": "Новости и пресс-релизы",
@@ -717,125 +704,5 @@
    "status": "Каталог найден"
   }
  ],
- "changes": [
-  {
-   "day": "2026-12-23",
-   "bank": "Bereke Bank",
-   "field": "Новости",
-   "kind": "Новая ссылка",
-   "url": "https://berekebank.kz/ru/about/press_center"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Bank RBK",
-   "field": "Карты",
-   "kind": "Новая ссылка",
-   "url": "https://bankrbk.kz/ru/individuals/card/cards"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Карты",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/map/atm"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Ипотека",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/credits/ipoteka"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Автокредиты",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/credits/avtocredit"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Депозиты",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/deposits"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Зарплатные проекты",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/business/card/onlajn-zarplatnyj-proekt"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Отделения",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/map/atm"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Кредиты МСБ",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/business/credits"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Эквайринг",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/business/payments"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Гарантии",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/business/garanty"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Новости",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/about/press_center"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Halyk Bank",
-   "field": "Тарифы",
-   "kind": "Новая ссылка",
-   "url": "https://halykbank.kz/tariffs"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Нурбанк",
-   "field": "Отделения",
-   "kind": "Новая ссылка",
-   "url": "https://nurbank.kz/ru/bank/map/"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "Банк Китая в Казахстане",
-   "field": "Тарифы",
-   "kind": "Новая ссылка",
-   "url": "https://www.bankofchina.com/kz/ru/bocinfo/bi4/202603/t20260316_25654812.html"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "ВТБ Казахстан",
-   "field": "Гарантии",
-   "kind": "Новая ссылка",
-   "url": "https://www.vtb-bank.kz/smallbusiness/garantii-i-akkreditivy/"
-  },
-  {
-   "day": "2026-12-23",
-   "bank": "ВТБ Казахстан",
-   "field": "Кредиты МСБ",
-   "kind": "Новая ссылка",
-   "url": "https://www.vtb-bank.kz/smallbusiness/garantii-i-akkreditivy/garantii-i-akkreditivy-dlya-malogo-biznesa/"
-  }
- ]
+ "changes": []
 }

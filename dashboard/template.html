@@ -253,7 +253,7 @@ function marketHTML(D,comp){
     ['Найдены значения ГЭСВ',banks.filter(b=>checked(b)&&Object.values(b.links).some(v=>v.rates&&!v.stale)).length],
     ['Банков в отчёте Claude',new Set(D.competitors.map(c=>c.bank)).size]];
   const top=`<div class="grid summary">${counts.map(([s,n])=>`<div class="card">${s}<b>${n}</b></div>`).join('')}</div>
-    <div class="muted">${link(m.registry,'Реестр АРРФР')} · сверка ${esc(m.registry_checked||'не выполнена')} · обход сайтов ${esc(m.day||'нет данных')}. Halyk входит в число записей. Отдельные лицензии ADCB показаны по реестру.</div>
+    <div class="muted">${link(m.registry,'Реестр АРРФР')} · сверка ${esc(m.registry_checked||'не выполнена')} · обход сайтов ${esc(m.day||'нет данных')}. Halyk входит в число записей. Обе записи ADCB показаны как в реестре.</div>
     <div class="tabs market-tabs">${marketTabs.map((t,i)=>`<button data-market="${i}" aria-pressed="${i===bankTab}" class="${i===bankTab?'on':''}">${t}</button>`).join('')}</div>`;
   const options=(values,current)=>values.map(v=>`<option ${v===current?'selected':''}>${esc(v)}</option>`).join('');
   const tools=`<div class="reportTools">${[0,1,4,5].includes(bankTab)?`<input type="search" aria-label="Найти банк" placeholder="Найти банк" id="findBank" value="${esc(bankQuery)}">`:''}
@@ -415,7 +415,7 @@ function render(){
   const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()};
   app.onclick=e=>{if(nav.classList.contains('open') && (e.target===app || e.target.closest('a')))close()};
   document.onkeydown=e=>{if(e.key==='Escape' && nav.classList.contains('open'))close()};
-  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{group=b.dataset.g;render();Array.from(app.querySelectorAll("[data-g]")).find(el=>el.dataset.g===group).focus();});
+  app.querySelectorAll('.tabs button[data-g]').forEach(b=>b.onclick=()=>{group=b.dataset.g;render();Array.from(app.querySelectorAll("[data-g]")).find(el=>el.dataset.g===group).focus();});
 }
 window.onhashchange=()=>{render();window.scrollTo(0,0)};
 render();

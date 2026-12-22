@@ -32,3 +32,10 @@ if(vm.runInContext('DATA.reports.length',env)){
   }
 }
 console.log('Portal views:', pages.length);
+
+for(let i=0;i<7;i++){
+  env.location.hash='#banks';
+  vm.runInContext('bankTab='+i+';render()',env,{timeout:3000});
+  assert.match(app.innerHTML,/id="marketResults"/);
+  if(i===1)assert.match(app.innerHTML,/id="product"/);
+}

@@ -26,7 +26,7 @@ FIELDS = {
     'Кредиты МСБ': r'кредит.*(?:бизнес|мсб|ип\b)|бизнес.*кредит|business.*(?:loan|credit)|(?:loan|credit).*sme|микрокредит',
     'Потребкредиты': r'потребительск.*(?:кредит|за[её]м)|кредит наличными|consumer.loan|cash.loan|кредит без залога',
 }
-EXTRA = {'Отделения': r'отделени|филиал|банкомат|branches|бөлімше',
+EXTRA = {'Отделения': r'отделени|филиал|банкомат|branches|бөлімше|/map/atm|банк на карте',
          'Новости': r'новост|пресс.центр|news|жаңалық',
          'Тарифы': r'тариф|tariff|тарифы|\.pdf\b'}
 ERRORS = (OSError, HTTPException, ValueError, ArithmeticError, LookupError)
@@ -77,6 +77,8 @@ class Catalog(HTMLParser):
             return
         key = label + ' ' + path
         for field, regex in {**EXTRA, **FIELDS}.items():
+            if field == 'Кредиты МСБ' and re.search('аккредитив|garantii|юридическим лицам',key,re.I):
+                continue
             if field == 'Гарантии' and re.search('deposit|вклад|салым|гаранти[яр].*депозит', key, re.I):
                 continue
             if field not in self.items and re.search(regex, key, re.I):
@@ -93,11 +95,21 @@ def extract(page, base):
     return parser.items
 
 
-def terms(page):
+def terms(page, field):
     """Extract explicit local rate excerpts only, never infer a product or rate."""
     text = plain(page)
-    matches = re.findall(r'(?:ГЭСВ|ЖТСМ)\s*[:(–-]?\s*(?:от |жылдығы )?\d{1,3}(?:[.,]\d{1,3})?\s*%(?:\s*(?:до|[—–-]|-дан |-ден )\s*\d{1,3}(?:[.,]\d{1,3})?\s*%)?', text, re.I)
-    return list(dict.fromkeys(matches))[:4]
+    matches = re.finditer(r'(?:ГЭСВ|ЖТСМ)\s*[:(–-]?\s*(?:от |жылдығы )?\d{1,3}(?:[.,]\d{1,3})?\s*%(?:\s*(?:до|[—–-]|-дан |-ден )\s*\d{1,3}(?:[.,]\d{1,3})?\s*%)?', text, re.I)
+    result = []
+    for match in matches:
+        context = text[max(0, match.start()-45):match.start()]
+        if re.search(r'0\s*₸|калькулятор', context, re.I):
+            continue
+        if field != 'Депозиты' and re.search(r'депозит|вклад|салым', context, re.I):
+            continue
+        if re.search(r'(?<![\d.,])0(?:[,.]0+)?\s*%', match[0]):
+            continue
+        result.append(match[0])
+    return list(dict.fromkeys(result))[:4]
 
 
 def inspect_bank(config, previous, day, download):
@@ -127,7 +139,7 @@ def inspect_bank(config, previous, day, download):
         if not re.search('кредит|Ипотека|Депозиты|Кредиты',field,re.I):
             continue
         try:
-            rates = terms(download(item['url']))
+            rates = terms(download(item['url']), field)
         except ERRORS:
             rates = []
         if rates:
@@ -146,6 +158,9 @@ def run(root, day, download=fetch):
     path = root/'data/daily/market.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     prev = json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
+    # The pilot used different link selection rules. Compare only like-for-like scans.
+    if prev.get('schema') != 1:
+        prev = {}
     prior = {b['legal']: b for b in prev.get('banks', [])}
     try:
         names = directory(download(REGISTER))
@@ -167,7 +182,7 @@ def run(root, day, download=fetch):
                      kind='Добавлена запись' if name in names else 'Запись отсутствует')
         if event not in changes:
             changes.append(event)
-    data = dict(day=day, registry=REGISTER, registry_checked=checked, categories=list(FIELDS),
+    data = dict(schema=1, day=day, registry=REGISTER, registry_checked=checked, categories=list(FIELDS),
                 banks=[b for b,_ in results], changes=changes)
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf8')

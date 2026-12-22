@@ -1,11 +1,15 @@
 import unittest
-from collectors.market import directory, extract, inspect_bank
+from collectors.market import directory, extract, inspect_bank, terms
 
 BANK = {'name':'Банк', 'url':'https://example.org/ru'}
 PAGE = '<a href="/deposits">Депозиты</a>' + 'описание ' * 20
 
 
 class MarketTests(unittest.TestCase):
+    def test_rate_context(self):
+        self.assertEqual(terms('Сумма 0 ₸ ГЭСВ 0 %', 'Ипотека'), [])
+        self.assertEqual(terms('Банк депозиттері. ЖТСМ 18,17%', 'Кредиты МСБ'), [])
+
     def test_register(self):
         html = 'Всего: 24 ' + ''.join(f'<span class="collapse__header__title">{i}. Банк {i}</span>' for i in range(24))
         self.assertEqual(len(directory(html)),24)
