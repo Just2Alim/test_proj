@@ -1,0 +1,856 @@
+{
+ "region": "Республика Казахстан",
+ "indicators": [
+  {
+   "group": "Экономика",
+   "name": "ВВП, индекс физического объёма",
+   "value": 104.2,
+   "unit": "%",
+   "period": "январь–сентябрь 2026",
+   "prev_value": null,
+   "prev_period": "",
+   "change_pct": null,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/industries/economy/national-accounts/publications/354900/",
+   "published": "2026-11-16",
+   "status": "verified"
+  },
+  {
+   "group": "Экономика",
+   "name": "Краткосрочный экономический индикатор (КЭИ)",
+   "value": 105.3,
+   "unit": "%",
+   "period": "январь–ноябрь 2026",
+   "prev_value": null,
+   "prev_period": "",
+   "change_pct": null,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/industries/economy/national-accounts/publications/358465/",
+   "published": "2026-12-15",
+   "status": "verified"
+  },
+  {
+   "group": "Экономика",
+   "name": "Индекс промышленного производства",
+   "value": 104.0,
+   "unit": "%",
+   "period": "январь–ноябрь 2026",
+   "prev_value": 103.5,
+   "prev_period": "январь–октябрь 2026",
+   "change_pct": 0.48,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/publications/358517/",
+   "published": "2026-12-18",
+   "status": "verified"
+  },
+  {
+   "group": "Экономика",
+   "name": "Индекс обрабатывающей промышленности",
+   "value": 109.9,
+   "unit": "%",
+   "period": "январь–ноябрь 2026",
+   "prev_value": 109.3,
+   "prev_period": "январь–октябрь 2026",
+   "change_pct": 0.55,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/publications/358517/",
+   "published": "2026-12-18",
+   "status": "verified"
+  },
+  {
+   "group": "Экономика",
+   "name": "Рост объёма строительных работ",
+   "value": 14.0,
+   "unit": "% г/г",
+   "period": "январь–ноябрь 2026",
+   "prev_value": 13.1,
+   "prev_period": "январь–октябрь 2026",
+   "change_pct": 6.87,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-inno-build/publications/358522/",
+   "published": "2026-12-18",
+   "status": "verified"
+  },
+  {
+   "group": "Инвестиции",
+   "name": "Инвестиции в основной капитал",
+   "value": 21142.2,
+   "unit": "млрд тенге",
+   "period": "январь–ноябрь 2026",
+   "prev_value": null,
+   "prev_period": "январь–ноябрь 2025",
+   "change_pct": 3.9,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК (рост в сопоставимых ценах)",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-invest/publications/358519/",
+   "published": "2026-12-21",
+   "status": "verified"
+  },
+  {
+   "group": "Экономика",
+   "name": "Индекс физического объёма торговли",
+   "value": 106.3,
+   "unit": "%",
+   "period": "январь–ноябрь 2026",
+   "prev_value": 108.8,
+   "prev_period": "январь–ноябрь 2025",
+   "change_pct": null,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/industries/economy/local-market/publications/358534/",
+   "published": "2026-12-14",
+   "status": "verified"
+  },
+  {
+   "group": "Доходы и рынок труда",
+   "name": "Индекс реальной заработной платы",
+   "value": 98.4,
+   "unit": "%",
+   "period": "III квартал 2026",
+   "prev_value": null,
+   "prev_period": "",
+   "change_pct": null,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/news/zarabotnaya-plata-za-iii-kvartal-2026-goda/",
+   "published": "2026-12-09",
+   "status": "verified"
+  },
+  {
+   "group": "Доходы и рынок труда",
+   "name": "Уровень безработицы",
+   "value": 4.5,
+   "unit": "%",
+   "period": "III квартал 2026",
+   "prev_value": 4.6,
+   "prev_period": "III квартал 2025",
+   "change_pct": -2.17,
+   "direction_good": "down",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/news/na-rynke-truda-kazakhstana-otmechen-rost-zanyatosti/",
+   "published": "2026-12-07",
+   "status": "verified"
+  },
+  {
+   "group": "Цены и ставки",
+   "name": "Годовая инфляция (ИПЦ)",
+   "value": 9.2,
+   "unit": "%",
+   "period": "ноябрь 2026",
+   "prev_value": 9.2,
+   "prev_period": "октябрь 2026",
+   "change_pct": null,
+   "direction_good": "down",
+   "source": "Бюро национальной статистики АСПиР РК",
+   "url": "https://stat.gov.kz/ru/news/inflyatsiya-v-respublike-kazakhstan-v-noyabre-2026-goda/",
+   "published": "2026-12-01",
+   "status": "verified"
+  },
+  {
+   "group": "Цены и ставки",
+   "name": "Базовая ставка НБРК",
+   "value": 15.75,
+   "unit": "% годовых",
+   "period": "с 2026-12-04",
+   "prev_value": 17.0,
+   "prev_period": "на 2026-06-23 (после решения 05.06.2026)",
+   "change_pct": null,
+   "direction_good": "down",
+   "source": "Национальный Банк РК",
+   "url": "https://nationalbank.kz/ru/news/press-relizy/20925",
+   "published": "2026-12-04",
+   "status": "verified"
+  },
+  {
+   "group": "Бизнес",
+   "name": "Действующие субъекты МСП",
+   "value": 1977390,
+   "unit": "единиц",
+   "period": "на 2026-12-01",
+   "prev_value": 2198251,
+   "prev_period": "на 2025-12-01",
+   "change_pct": -10.05,
+   "direction_good": "up",
+   "source": "Бюро национальной статистики АСПиР РК (снижение связано с переходом ИП на режим самозанятых)",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-org/publications/358482/",
+   "published": "2026-12-15",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Кредиты банковского сектора экономике",
+   "value": 47.02,
+   "unit": "трлн тенге",
+   "period": "на 2026-11-01",
+   "prev_value": 41.99,
+   "prev_period": "на 2025-11-01",
+   "change_pct": 12.0,
+   "direction_good": "up",
+   "source": "Национальный Банк РК",
+   "url": "https://nationalbank.kz/file/download/140325",
+   "published": "2026-11-27",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Кредиты малому предпринимательству",
+   "value": 9.55,
+   "unit": "трлн тенге",
+   "period": "на 2026-11-01",
+   "prev_value": 7.64,
+   "prev_period": "на 2025-11-01",
+   "change_pct": 25.0,
+   "direction_good": "up",
+   "source": "Национальный Банк РК",
+   "url": "https://nationalbank.kz/file/download/140325",
+   "published": "2026-11-27",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Активы банковского сектора",
+   "value": 80.79,
+   "unit": "трлн тенге",
+   "period": "на 2026-12-01",
+   "prev_value": 68.34,
+   "prev_period": "на 2025-12-01",
+   "change_pct": 18.21,
+   "direction_good": "up",
+   "source": "Национальный Банк РК (сводный баланс БВУ)",
+   "url": "https://nationalbank.kz/file/download/142441",
+   "published": "2026-12-18",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Требования БВУ к клиентам",
+   "value": 44.96,
+   "unit": "трлн тенге",
+   "period": "на 2026-12-01",
+   "prev_value": 38.78,
+   "prev_period": "на 2025-12-01",
+   "change_pct": 15.94,
+   "direction_good": "up",
+   "source": "Национальный Банк РК (сводный баланс БВУ)",
+   "url": "https://nationalbank.kz/file/download/142441",
+   "published": "2026-12-18",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Чистая прибыль БВУ",
+   "value": 2307.4,
+   "unit": "млрд тенге",
+   "period": "январь–ноябрь 2026",
+   "prev_value": 2504.9,
+   "prev_period": "январь–ноябрь 2025",
+   "change_pct": -7.88,
+   "direction_good": "up",
+   "source": "Национальный Банк РК (сводный отчёт о доходах и расходах БВУ)",
+   "url": "https://nationalbank.kz/file/download/142450",
+   "published": "2026-12-18",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Займы с просрочкой > 90 дней (NPL90+)",
+   "value": 3.9,
+   "unit": "%",
+   "period": "на 2026-11-01",
+   "prev_value": 3.9,
+   "prev_period": "на 2026-10-01",
+   "change_pct": null,
+   "direction_good": "down",
+   "source": "АРРФР",
+   "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1341721?lang=ru",
+   "published": "2026-12-03",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Депозиты резидентов",
+   "value": 52.9,
+   "unit": "трлн тенге",
+   "period": "на 2026-11-01",
+   "prev_value": null,
+   "prev_period": "",
+   "change_pct": null,
+   "direction_good": "up",
+   "source": "АРРФР (депозиты в депозитных организациях)",
+   "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1341721?lang=ru",
+   "published": "2026-12-03",
+   "status": "verified"
+  },
+  {
+   "group": "Банки",
+   "name": "Достаточность основного капитала k1",
+   "value": 19.5,
+   "unit": "%",
+   "period": "на 2026-11-01",
+   "prev_value": null,
+   "prev_period": "",
+   "change_pct": null,
+   "direction_good": "up",
+   "source": "АРРФР",
+   "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1341721?lang=ru",
+   "published": "2026-12-03",
+   "status": "verified"
+  },
+  {
+   "group": "Цены",
+   "name": "Продовольственная инфляция, годовая",
+   "value": 6.9,
+   "unit": "%",
+   "period": "ноябрь 2026",
+   "prev_value": 7.6,
+   "prev_period": "октябрь 2026",
+   "change_pct": null,
+   "direction_good": "down",
+   "source": "Правительство РК",
+   "url": "https://primeminister.kz/ru/news/prodovolstvennaya-inflyaciya-v-kazahstane-zamedlilas-do-69-32239",
+   "published": "2026-12-21",
+   "status": "verified"
+  },
+  {
+   "group": "Экономика",
+   "name": "Транзит через Казахстан (транспортные средства)",
+   "value": 2.1,
+   "unit": "млн ед.",
+   "period": "январь–ноябрь 2026",
+   "prev_value": null,
+   "prev_period": "",
+   "change_pct": null,
+   "direction_good": "up",
+   "source": "Правительство РК (Минфин)",
+   "url": "https://primeminister.kz/ru/news/na-32-vyros-tranzit-vsemi-vidami-transporta-cherez-kazahstan-32246",
+   "published": "2026-12-22",
+   "status": "verified"
+  }
+ ],
+ "warnings": [
+  {
+   "indicator": "ИФО промышленности",
+   "value": "104,0%",
+   "period": "янв–ноя 2026",
+   "level": "green",
+   "mechanism": "рост выпуска поддерживает выручку предприятий",
+   "segment": "корпоративный, МСБ",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/publications/358517/"
+  },
+  {
+   "indicator": "Индекс реальной зарплаты",
+   "value": "98,4%",
+   "period": "III кв. 2026",
+   "level": "yellow",
+   "mechanism": "[ВЫВОД] номинальный рост зарплат (108%) ниже инфляции — снижается покупательная способность и запас по обслуживанию розничных кредитов",
+   "segment": "розница, зарплатные клиенты",
+   "url": "https://stat.gov.kz/ru/news/zarabotnaya-plata-za-iii-kvartal-2026-goda/"
+  },
+  {
+   "indicator": "Безработица, изменение за год",
+   "value": "−0,1 п.п. (4,6→4,5%)",
+   "period": "III кв. 2026",
+   "level": "green",
+   "mechanism": "рынок труда стабилен",
+   "segment": "розница",
+   "url": "https://stat.gov.kz/ru/news/na-rynke-truda-kazakhstana-otmechen-rost-zanyatosti/"
+  },
+  {
+   "indicator": "Инфляция региона минус РК",
+   "value": "регион = РК",
+   "period": "ноябрь 2026",
+   "level": "na",
+   "mechanism": "индикатор неприменим: в config/region.md задан весь Казахстан",
+   "segment": "—",
+   "url": ""
+  },
+  {
+   "indicator": "Инвестиции в основной капитал",
+   "value": "103,9%",
+   "period": "янв–ноя 2026",
+   "level": "green",
+   "mechanism": "[ФАКТ] рост есть, но медленнее, чем в янв–окт (104,9%); [ВЫВОД] спрос на инвестиционное финансирование растёт неравномерно: по регионам от −27,5% (область Жетісу) до +70,2% (Ұлытау)",
+   "segment": "корпоративный",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-invest/publications/358519/"
+  },
+  {
+   "indicator": "Действующие МСП, изменение за год",
+   "value": "−10,05%",
+   "period": "01.12.2026 к 01.12.2025",
+   "level": "red",
+   "mechanism": "[ФАКТ] по пояснению БНС, снижение связано с переходом ИП на спецрежим для самозанятых (НК с 01.01.2026); [ВЫВОД] это прежде всего методологический сдвиг учёта, а не закрытие бизнеса; число действующих юрлиц выросло на 3,4% (453 616 против 438 640)",
+   "segment": "ИП, микробизнес",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-org/publications/358482/"
+  },
+  {
+   "indicator": "Базовая ставка, изменение за 6 мес.",
+   "value": "−1,25 п.п. (17,0→15,75%)",
+   "period": "23.06–23.12.2026",
+   "level": "green",
+   "mechanism": "[ФАКТ] 05.06.2026 ставка снижена до 17%, с 04.12.2026 сохраняется 15,75%; в прошлом выпуске было −2,25 п.п. (брали уровень до 05.06, это раньше 6 месяцев) — исправлено. Статус не изменился",
+   "segment": "все",
+   "url": "https://nationalbank.kz/ru/news/press-relizy/20925"
+  },
+  {
+   "indicator": "Доля крупнейшей отрасли в ВВП",
+   "value": "17,0% (торговля)",
+   "period": "янв–сен 2026",
+   "level": "green",
+   "mechanism": "низкая отраслевая концентрация",
+   "segment": "все",
+   "url": "https://stat.gov.kz/ru/industries/economy/national-accounts/publications/354900/"
+  },
+  {
+   "indicator": "Закрытия, ЧС, массовые сокращения",
+   "value": "нет данных",
+   "period": "—",
+   "level": "na",
+   "mechanism": "поиск 23.12 не нашёл подтверждённых сообщений о закрытиях крупных предприятий, ЧС или массовых сокращениях за 21–23.12.2026; поиск не систематический — статус не присваивается",
+   "segment": "—",
+   "url": ""
+  },
+  {
+   "indicator": "Банковский сектор: AQR 2026 (контекст, вне таблицы порогов)",
+   "value": "недооценка резервов 589,9 млрд тенге; k1 с корректировками 17%",
+   "period": "оценка на 01.01.2026",
+   "level": "yellow",
+   "mechanism": "[ФАКТ] будет применена надзорная надбавка к капиталу; [ВЫВОД] возможна большая осторожность банков в кредитовании и ценообразовании; [ГИПОТЕЗА] вероятно ужесточение требований к резервированию. Пороговой эвристики навыка для этого индикатора нет — статус 🟡 как «требует внимания»",
+   "segment": "все сегменты",
+   "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1348154?lang=ru"
+  },
+  {
+   "indicator": "Банковский сектор: прибыль БВУ (контекст, вне таблицы порогов)",
+   "value": "−7,9% г/г (2 307,4 млрд тенге)",
+   "period": "янв–ноя 2026",
+   "level": "yellow",
+   "mechanism": "[ФАКТ] чистая прибыль БВУ за 11 мес. ниже прошлогодней при расходах на провизии 2 406,2 млрд тенге; [ВЫВОД] банки активнее формируют резервы (после AQR); [ГИПОТЕЗА] возможна большая осторожность в ценообразовании и одобрении кредитов. Пороговой эвристики навыка нет — 🟡 как «требует внимания»",
+   "segment": "все сегменты",
+   "url": "https://nationalbank.kz/file/download/142450"
+  }
+ ],
+ "opportunities": [
+  {
+   "title": "R1 Обрабатывающая промышленность: оборотное и инвестиционное финансирование, РКО, зарплатные проекты",
+   "signal": "[ФАКТ] ИФО обрабатывающей промышленности 109,9% (янв–ноя 2026, БНС); 21.12 Правительство сообщило о вводе новых производств, в т.ч. трубного завода и автозавода в Карагандинской области",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/publications/358517/",
+   "status": "рост отрасли (статистика), не проект",
+   "segment": "производственные МСБ и корпоративные клиенты",
+   "products": "оборотный и инвестиционный кредит, РКО, зарплатный проект",
+   "a": 4,
+   "b": 4,
+   "c": 4,
+   "confidence": "высокая"
+  },
+  {
+   "title": "R3 Транспорт и складирование: лизинг, инвесткредиты, РКО",
+   "signal": "[ФАКТ] ИФО транспорта и складирования 107,1% (янв–ноя 2026, БНС); [ФАКТ] прогноз Минтранспорта: транзит за 2026 г. +23% до 48 млн т, в 2027 г. 54 млн т",
+   "url": "https://primeminister.kz/ru/news/kazahstan-uvelichit-obem-tranzitnyh-perevozok-do-54-mln-tonn-v-2027-godu-32249",
+   "status": "рост отрасли + прогноз Минтранспорта",
+   "segment": "транспортные и логистические компании",
+   "products": "лизинг, инвестиционный кредит, РКО",
+   "a": 4,
+   "b": 4,
+   "c": 4,
+   "confidence": "высокая"
+  },
+  {
+   "title": "R5 Кредитование МСБ: спрос на кредиты малому и среднему бизнесу растёт быстрее рынка",
+   "signal": "[ФАКТ] АРРФР: займы МСБ 8,2 трлн тенге на 01.11.2026, +19,8% с начала года (кредиты экономике +8,3%); НБРК: кредиты малому предпринимательству 9,55 трлн на 01.11.2026, +25,0% г/г",
+   "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1341721?lang=ru",
+   "status": "рост сегмента (статистика), не проект",
+   "segment": "малый и средний бизнес",
+   "products": "оборотный и инвестиционный кредит (в т.ч. беззалоговый для ИП)",
+   "a": 3,
+   "b": 5,
+   "c": 3,
+   "confidence": "высокая"
+  },
+  {
+   "title": "R2 Оптовая и розничная торговля: эквайринг, оборотные кредиты, РКО",
+   "signal": "[ФАКТ] ИФО торговли 106,3% (янв–ноя 2026), оптовой 106,9%, розничной 105% (БНС); доля торговли в ВВП 17,0% (янв–сен)",
+   "url": "https://stat.gov.kz/ru/industries/economy/local-market/publications/358534/",
+   "status": "рост отрасли (статистика), не проект",
+   "segment": "торговые МСБ и ИП",
+   "products": "эквайринг, оборотный кредит, РКО",
+   "a": 4,
+   "b": 3,
+   "c": 4,
+   "confidence": "средняя"
+  },
+  {
+   "title": "R6 Электроэнергетика: модернизация ТЭЦ и ввод мощностей — финансирование подрядчиков и поставщиков",
+   "signal": "[ФАКТ] Минэнерго: по итогам 2026 г. планируется ввод ~1,3 ГВт мощностей; лимит «Тариф в обмен на инвестиции» увеличен с 428 до 963 млрд тенге; ИФО электроснабжения 110,2% (янв–ноя 2026, БНС); 21.12 Правительство сообщило о вводе ветроэлектростанции 200 МВт в Актюбинской области",
+   "url": "https://primeminister.kz/ru/news/sokrashchenie-deficita-elektroenergii-modernizaciya-tec-rost-investiciy-v-geologorazvedku-itogi-energetiki-kazahstana-32233",
+   "status": "анонс / в реализации",
+   "segment": "подрядчики и поставщики энергообъектов, энергокомпании",
+   "products": "инвестиционный кредит, банковские гарантии, оборотный кредит подрядчикам",
+   "a": 3,
+   "b": 4,
+   "c": 4,
+   "confidence": "высокая"
+  },
+  {
+   "title": "R4 Строительство: гарантии, финансирование подрядчиков, зарплатные проекты",
+   "signal": "[ФАКТ] Строительные работы 10 178,8 млрд тенге, +14% (янв–ноя 2026); КЭИ строительства 114%",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-inno-build/publications/358522/",
+   "status": "рост отрасли (статистика), не проект",
+   "segment": "подрядчики и девелоперы",
+   "products": "банковские гарантии, оборотный кредит, зарплатный проект",
+   "a": 3,
+   "b": 3,
+   "c": 4,
+   "confidence": "средняя"
+  },
+  {
+   "title": "R7 Средний бизнес: долгосрочное финансирование и лизинг по комплексному плану 2027–2031",
+   "signal": "[ФАКТ] 21.12 рассмотрен проект плана: 2 961 среднее предприятие, основной льготный инструмент — «Өрлеу», дорожная карта — в январе 2027 г.; число средних предприятий за три года почти не менялось",
+   "url": "https://primeminister.kz/ru/news/v-kazahstane-razrabotayut-lestnicu-rosta-dlya-perehoda-malogo-biznesa-v-sredniy-32244",
+   "status": "проект плана (анонс)",
+   "segment": "средний бизнес",
+   "products": "долгосрочный инвесткредит, льготный лизинг, оборотный кредит",
+   "a": 2,
+   "b": 3,
+   "c": 4,
+   "confidence": "средняя"
+  }
+ ],
+ "competitors": [
+  {
+   "category": "Беззалоговый онлайн-кредит для ИП",
+   "bank": "Halyk Bank",
+   "condition": "25–37,5%, ГЭСВ 27,50–46,00%, до 100 млн тенге, до 60 мес.",
+   "url": "https://halykbank.kz/business/credit/onlainkredit-ip",
+   "checked": "2026-12-23"
+  },
+  {
+   "category": "Беззалоговый онлайн-кредит для ИП",
+   "bank": "Банк ЦентрКредит",
+   "condition": "25–32,5%, ГЭСВ 29,91–38,01%, 0,15–30 млн тенге, до 48 мес.",
+   "url": "https://www.bcc.kz/business/loans/ip-online-credit/",
+   "checked": "2026-12-23"
+  },
+  {
+   "category": "Инвестиционный бизнес-кредит",
+   "bank": "Банк ЦентрКредит",
+   "condition": "21,25–25,25%, ГЭСВ 23,66–35%, комиссия 0,5%, до 500 млн тенге, до 84 мес.",
+   "url": "https://www.bcc.kz/business/loans/business-credit/",
+   "checked": "2026-12-23"
+  },
+  {
+   "category": "Экспресс-кредит для ИП",
+   "bank": "ВТБ Казахстан",
+   "condition": "«Моментальный для ИП»: 23,00–26,75%, ГЭСВ 28,40–42,60%, до 10 млн тенге, до 36 мес.; залог на странице не указан",
+   "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/",
+   "checked": "2026-12-23"
+  },
+  {
+   "category": "Овердрафт малому бизнесу (KZT)",
+   "bank": "ВТБ Казахстан",
+   "condition": "22,75–30,75%, ГЭСВ 25,28–35,48%, срок до 12 мес.",
+   "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/",
+   "checked": "2026-12-23"
+  },
+  {
+   "category": "Кредитование корпоративного бизнеса",
+   "bank": "Halyk Bank",
+   "condition": "от 19,75% (ГЭСВ от 22,5%), сумма от 10 млрд тенге, до 7 лет",
+   "url": "https://halykbank.kz/business/credits",
+   "checked": "2026-12-23"
+  },
+  {
+   "category": "Розничный кредит без залога (вкл. рефинансирование)",
+   "bank": "Halyk Bank",
+   "condition": "17,5–33%, ГЭСВ 28,70–45,89%, до 9,5 млн тенге, до 5 лет",
+   "url": "https://halykbank.kz/credit/bez-zaloga",
+   "checked": "2026-12-23"
+  },
+  {
+   "category": "Розничный кредит без залога",
+   "bank": "Bereke Bank",
+   "condition": "29,99–42%, ГЭСВ 33,80–45,80%, до 8 млн тенге (для зарплатных клиентов), от 7 мес. до 5 лет",
+   "url": "https://berekebank.kz/ru/personal/credits/onlinecredit",
+   "checked": "2026-12-23"
+  }
+ ],
+ "actions": [
+  {
+   "horizon": 30,
+   "action": "Составить по открытым источникам список производственных компаний в зоне обслуживания (включая новые производства) и провести первые встречи",
+   "signal_id": "R1",
+   "segment": "обрабатывающая промышленность",
+   "kpi": "число встреч и квалифицированных лидов",
+   "priority": "высокий"
+  },
+  {
+   "horizon": 30,
+   "action": "Собрать список транспортных и логистических компаний и подготовить предложение по лизингу, инвесткредиту и РКО",
+   "signal_id": "R3",
+   "segment": "транспорт и складирование",
+   "kpi": "список компаний, число встреч",
+   "priority": "высокий"
+  },
+  {
+   "horizon": 30,
+   "action": "Сопоставить рост кредитования МСБ по стране (АРРФР +19,8% с начала года на 01.11) с динамикой своего филиала",
+   "signal_id": "R5",
+   "segment": "МСБ",
+   "kpi": "сравнение готово; база — внутренняя отчётность, в агента не загружать",
+   "priority": "высокий"
+  },
+  {
+   "horizon": 30,
+   "action": "Сравнить публичные условия своего экспресс-кредита ИП с Halyk, BCC и ВТБ (ГЭСВ, срок, сумма, залог)",
+   "signal_id": "C1",
+   "segment": "ИП",
+   "kpi": "записка с перечнем расхождений",
+   "priority": "высокий"
+  },
+  {
+   "horizon": 30,
+   "action": "Связаться с региональной палатой предпринимателей по диагностике средних предприятий; следить за дорожной картой в январе 2027",
+   "signal_id": "R7",
+   "segment": "средний бизнес",
+   "kpi": "проведена встреча, список предприятий-кандидатов",
+   "priority": "средний"
+  },
+  {
+   "horizon": 30,
+   "action": "Обсудить с риск-подразделением итоги AQR 2026, снижение прибыли БВУ (−7,9% г/г) и падение реальной зарплаты (98,4%)",
+   "signal_id": "W1, W3",
+   "segment": "розница и МСБ",
+   "kpi": "записка для руководства",
+   "priority": "средний"
+  },
+  {
+   "horizon": 30,
+   "action": "Сравнить публичные условия своего розничного кредита без залога с Halyk и Bereke (ГЭСВ, срок, сумма, комиссия, зарплатный статус клиента)",
+   "signal_id": "C2",
+   "segment": "розница, зарплатные клиенты",
+   "kpi": "записка с перечнем расхождений",
+   "priority": "средний"
+  },
+  {
+   "horizon": 60,
+   "action": "Пилот пакета для торговых МСБ: эквайринг + оборотный кредит + РКО",
+   "signal_id": "R2",
+   "segment": "торговля",
+   "kpi": "число заявок и новых клиентов",
+   "priority": "высокий"
+  },
+  {
+   "horizon": 60,
+   "action": "Пилот лизинга и инвесткредита для транспортных компаний",
+   "signal_id": "R3",
+   "segment": "транспорт и складирование",
+   "kpi": "число заявок, объём выдач",
+   "priority": "средний"
+  },
+  {
+   "horizon": 60,
+   "action": "Карта подрядчиков и поставщиков энергопроектов, предложение гарантий и оборотного кредита",
+   "signal_id": "R6",
+   "segment": "энергетика, подрядчики",
+   "kpi": "список компаний, число заявок",
+   "priority": "средний"
+  },
+  {
+   "horizon": 60,
+   "action": "Оценить продукты для самозанятых и удержание клиентов-ИП",
+   "signal_id": "W2",
+   "segment": "ИП, самозанятые",
+   "kpi": "новые клиенты-самозанятые; отток ИП",
+   "priority": "средний"
+  },
+  {
+   "horizon": 90,
+   "action": "Масштабировать удачные пилоты; повторный анализ после решения НБРК по ставке в январе 2027 и новых данных БНС",
+   "signal_id": "R1, R2, R3",
+   "segment": "МСБ",
+   "kpi": "доля выполненных целей пилотов (цели задаёт менеджер)",
+   "priority": "средний"
+  },
+  {
+   "horizon": 90,
+   "action": "Предложить гарантии и финансирование подрядчикам строительных проектов",
+   "signal_id": "R4",
+   "segment": "строительство",
+   "kpi": "число выданных гарантий",
+   "priority": "низкий"
+  }
+ ],
+ "gaps": [
+  "расхождение: публикация БНС от 18.12 даёт индекс промышленного производства за январь–ноябрь 2026 г. 104,0%, новость БНС от 22.12 — 104,1% (рост 4,1%); в показателях — 104,0% из таблиц публикации",
+  "рост ВВП за январь–ноябрь 2026 г. в открытой статистике БНС не найден: последний ВВП — за январь–сентябрь (104,2%); КЭИ 105,3% — не ВВП",
+  "не найдено: данные АРРФР о банковском секторе на 01.12.2026 (NPL, k1, депозиты — на 01.11.2026); кредиты экономике и МСБ по статистике НБРК — на 01.11.2026",
+  "не подтверждено: ставки по кредитам МСБ ForteBank, Bereke Bank, Alatau City Bank, KMF Банк, Kaspi Bank — на открытых страницах диапазон не найден или страница не читается; охват 24 банков реестра неполный",
+  "расхождение на странице BCC (онлайн-кредит ИП): в блоке условий до 32,5% (ГЭСВ до 38,01%), в описании — до 35,5% (ГЭСВ от 28,07%); в таблице — блок условий",
+  "конкурентные условия несопоставимы по сумме, сроку и залогу — «лучший» продукт не определяется",
+  "«190 промышленных проектов на 1,6 трлн тенге» — только в пересказе СМИ; в баллы не включено",
+  "индикатор «инфляция региона минус РК» неприменим: в config/region.md задан весь Казахстан",
+  "Early Warning «закрытия/ЧС/сокращения» — нет данных: поиск не систематический",
+  "подборка data/daily/weekly.json отмечает ошибку сбора BCC («доступ отклонён»); в этом запуске страницы BCC открыты напрямую",
+  "не подтверждено: доля просрочки и рост кредитов малому бизнесу по обзору АФК (в пересказе СМИ) — не удалось открыть the-tenge.kz и kapital.kz 23.12.2026",
+  "не удалось прочитать: кредитные условия для бизнеса на открытых страницах ForteBank, Bereke Bank, Alatau City Bank, Kaspi Bank — диапазон ставок и ГЭСВ не найден (23.12.2026)"
+ ],
+ "events": [
+  {
+   "date": "2026-12-23",
+   "title": "«Халықтық құрылыс»: 53 млрд тенге на перинатальный центр на 200 коек в Карасайском районе Алматинской области",
+   "type": "возможность",
+   "significance": "низкая",
+   "url": "https://primeminister.kz/ru/news/halyktyk-kurylys-53-mlrd-tenge-vydeleno-na-stroitelstvo-perinatalnogo-centra-v-almatinskoy-oblasti-32250"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "НБРК выпустил «Экономическое обозрение»: связь роста ВРП с доходами населения",
+   "type": "нейтрально",
+   "significance": "низкая",
+   "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/21043"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "АРРФР: лишены лицензий 7 МФО (приказы от 22.12) за систематические нарушения прав потребителей",
+   "type": "риск",
+   "significance": "низкая",
+   "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1354112?lang=ru"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Правительство: транзит за 2026 г. ожидается 48 млн т (+23%), в 2027 г. 54 млн т; за два месяца разработают план приграничной инфраструктуры",
+   "type": "возможность",
+   "significance": "средняя",
+   "url": "https://primeminister.kz/ru/news/kazahstan-uvelichit-obem-tranzitnyh-perevozok-do-54-mln-tonn-v-2027-godu-32249"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "АО «Фонд развития промышленности» разместило на KASE облигации на 42 млрд тенге под 15,85% на 5 лет (спрос 84% предложения)",
+   "type": "нейтрально",
+   "significance": "средняя",
+   "url": "https://kase.kz/ru/information/news/show/1583214"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "АРРФР представил в Курултае проект нового закона «О рынке страхования», включая обязательное страхование жилья в зонах риска",
+   "type": "нейтрально",
+   "significance": "средняя",
+   "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1354242?lang=ru"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Правительство: продовольственная инфляция в ноябре замедлилась до 6,9% (в октябре 7,6%)",
+   "type": "нейтрально",
+   "significance": "средняя",
+   "url": "https://primeminister.kz/ru/news/prodovolstvennaya-inflyaciya-v-kazahstane-zamedlilas-do-69-32239"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Проект плана развития среднего предпринимательства на 2027–2031 гг.: долгосрочное финансирование, «Өрлеу», льготный лизинг",
+   "type": "возможность",
+   "significance": "средняя",
+   "url": "https://primeminister.kz/ru/news/v-kazahstane-razrabotayut-lestnicu-rosta-dlya-perehoda-malogo-biznesa-v-sredniy-32244"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "БНС: инвестиции в основной капитал за янв–ноя 2026 — 21 142,2 млрд тенге, +3,9%",
+   "type": "нейтрально",
+   "significance": "средняя",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-invest/publications/358519/"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Правительство: в регионах открыты новые производства (напитки, краны, трубы, автозавод, ВЭС 200 МВт, упаковка, бумага)",
+   "type": "возможность",
+   "significance": "средняя",
+   "url": "https://primeminister.kz/ru/news/razvitie-socialnoy-transportnoy-i-promyshlennoy-infrastruktury-novye-obekty-otkrylis-v-regionah-kazahstana-32238"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Центробанки Центральной Азии и Азербайджана: пилот объединения QR-платежей запланирован на II полугодие 2027 г.",
+   "type": "возможность",
+   "significance": "низкая",
+   "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/21037"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "«Халықтық құрылыс»: 6,9 млрд тенге на газификацию 32 населённых пунктов Сарысуского и Шуского районов Жамбылской области; ввод — 2027",
+   "type": "возможность",
+   "significance": "низкая",
+   "url": "https://primeminister.kz/ru/news/halyktyk-kurylys-v-zhambylskoy-oblasti-vydeleno-69-mlrd-tenge-na-gazifikaciyu-32-naselennyh-punktov-32237"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Нурбанк временно приостановил операции через систему переводов «Korona»",
+   "type": "риск",
+   "significance": "низкая",
+   "url": "https://nurbank.kz/ru/bank/press-center/news/2072-vremennaya-priostanovka-provedeniya-operatsiy-cherez-sistemu-denejnyh-perevodov-korona/"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "НБРК: прибыль БВУ за янв–ноя 2026 — 2 307,4 млрд тенге (−7,9% г/г), провизии 2 406,2 млрд; активы на 01.12 — 80,79 трлн (+18,2% г/г), требования к клиентам +4,0% за ноябрь",
+   "type": "нейтрально",
+   "significance": "средняя",
+   "url": "https://nationalbank.kz/ru/news/banks-reporting/rubrics/2378"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "БНС: промышленность янв–ноя 2026 — 104,0% (обрабатывающая 109,9%, горнодобывающая 97,1%: нефть 93,8%, газ 93,2%)",
+   "type": "нейтрально",
+   "significance": "средняя",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/publications/358517/"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "БНС: строительные работы янв–ноя 2026 — 10 178,8 млрд тенге, +14%; ввод жилья 17 429,5 тыс. кв. м (+2,8%)",
+   "type": "возможность",
+   "significance": "средняя",
+   "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-inno-build/publications/358522/"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Правительство (по данным СМИ): в 2026 г. запущено 190 промышленных проектов на 1,6 трлн тенге, 13,7 тыс. рабочих мест; план — 200 проектов на 1,7 трлн",
+   "type": "возможность",
+   "significance": "средняя",
+   "url": "https://qazinform.com/news/kazakhstan-launches-190-industrial-projects-worth-kzt16-trillion-in-2026-e41cd1"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "«Халықтық құрылыс»: 19,6 млрд тенге на ЦРБ на 200 коек в г. Үшарал (область Жетісу)",
+   "type": "возможность",
+   "significance": "низкая",
+   "url": "https://primeminister.kz/ru/news/halyktyk-kurylys-196-mlrd-tenge-napravleno-na-stroitelstvo-bolnicy-so-stacionarom-v-gorode-usharal-32236"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Конаев (по данным СМИ): запущены завод минеральной воды Tengri Beverage (4,9 млрд тенге, 150 рабочих мест) и ещё два производства",
+   "type": "возможность",
+   "significance": "низкая",
+   "url": "https://standard.kz/ru/post/2026_12_v-konaeve-zapustili-neskolko-krupnyx-zavodov-168"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Минэнерго: ввод ~1,3 ГВт мощностей по итогам года, дефицит электроэнергии сокращён с 1,6 млрд до 300 млн кВт·ч; лимит «Тариф в обмен на инвестиции» — 963 млрд тенге",
+   "type": "возможность",
+   "significance": "средняя",
+   "url": "https://primeminister.kz/ru/news/sokrashchenie-deficita-elektroenergii-modernizaciya-tec-rost-investiciy-v-geologorazvedku-itogi-energetiki-kazahstana-32233"
+  }
+ ],
+ "period": "последние опубликованные данные на 2026-12-23 (янв–ноя 2026; банковский сектор — на 01.12.2026, по данным АРРФР — на 01.11.2026)",
+ "verification": {
+  "verified": 78,
+  "mismatch": 3,
+  "not_found": 7,
+  "outdated": 1
+ },
+ "changes": [
+  "Новый показатель: Продовольственная инфляция, годовая = 6.9 % (ноябрь 2026)",
+  "Новый показатель: Транзит через Казахстан (транспортные средства) = 2.1 млн ед. (январь–ноябрь 2026)"
+ ],
+ "weekly_updated": "2026-12-23T09:09:26+05:00",
+ "updated": "2026-12-23T09:09:26+05:00",
+ "run_id": "20261223-090246-weekly"
+}
