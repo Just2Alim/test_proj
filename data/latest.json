@@ -525,56 +525,56 @@
    "bank": "Halyk Bank",
    "condition": "25–37,5%, ГЭСВ 27,50–46,00%, до 100 млн тенге, до 60 мес.",
    "url": "https://halykbank.kz/business/credit/onlainkredit-ip",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "category": "Беззалоговый онлайн-кредит для ИП",
    "bank": "Банк ЦентрКредит",
    "condition": "25–32,5%, ГЭСВ 29,91–38,01%, 0,15–30 млн тенге, до 48 мес.",
    "url": "https://www.bcc.kz/business/loans/ip-online-credit/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "category": "Инвестиционный бизнес-кредит",
    "bank": "Банк ЦентрКредит",
    "condition": "21,25–25,25%, ГЭСВ 23,66–35%, комиссия 0,5%, до 500 млн тенге, до 84 мес.",
    "url": "https://www.bcc.kz/business/loans/business-credit/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "category": "Экспресс-кредит для ИП",
    "bank": "ВТБ Казахстан",
    "condition": "«Моментальный для ИП»: 23,00–26,75%, ГЭСВ 28,40–42,60%, до 10 млн тенге, до 36 мес.; залог на странице не указан",
    "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "category": "Овердрафт малому бизнесу (KZT)",
    "bank": "ВТБ Казахстан",
    "condition": "22,75–30,75%, ГЭСВ 25,28–35,48%, срок до 12 мес.",
    "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "category": "Кредитование корпоративного бизнеса",
    "bank": "Halyk Bank",
    "condition": "от 19,75% (ГЭСВ от 22,5%), сумма от 10 млрд тенге, до 7 лет",
    "url": "https://halykbank.kz/business/credits",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "category": "Розничный кредит без залога (вкл. рефинансирование)",
    "bank": "Halyk Bank",
    "condition": "17,5–33%, ГЭСВ 28,70–45,89%, до 9,5 млн тенге, до 5 лет",
    "url": "https://halykbank.kz/credit/bez-zaloga",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "category": "Розничный кредит без залога",
    "bank": "Bereke Bank",
    "condition": "29,99–42%, ГЭСВ 33,80–45,80%, до 8 млн тенге (для зарплатных клиентов), от 7 мес. до 5 лет",
    "url": "https://berekebank.kz/ru/personal/credits/onlinecredit",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   }
  ],
  "actions": [
@@ -693,11 +693,34 @@
   "«190 промышленных проектов на 1,6 трлн тенге» — только в пересказе СМИ; в баллы не включено",
   "индикатор «инфляция региона минус РК» неприменим: в config/region.md задан весь Казахстан",
   "Early Warning «закрытия/ЧС/сокращения» — нет данных: поиск не систематический",
-  "подборка data/daily/weekly.json отмечает ошибку сбора BCC («доступ отклонён»); в этом запуске страницы BCC открыты напрямую",
-  "не подтверждено: доля просрочки и рост кредитов малому бизнесу по обзору АФК (в пересказе СМИ) — не удалось открыть the-tenge.kz и kapital.kz 23.12.2026",
-  "не удалось прочитать: кредитные условия для бизнеса на открытых страницах ForteBank, Bereke Bank, Alatau City Bank, Kaspi Bank — диапазон ставок и ГЭСВ не найден (23.12.2026)"
+  "не удалось открыть el.kz, www.inform.kz, bizmedia.kz 24.12.2026 (вне разрешённой сети): сообщения о девяти проектах в АПК на $842,2 млн и проектах «Казахмыса» не включены",
+  "не подтверждено: отнесение крупных заёмщиков к МСБ по итогам AQR (пересказ СМИ) — в официальном сообщении АРРФР такой цифры не найдено (24.12.2026)",
+  "не найдено: ГЭСВ кредитов бизнесу на открытых страницах Bank RBK, Нурбанк, Alatau City Bank, Bereke Bank, Евразийский банк, ForteBank, Freedom Bank, KMF Банк — диапазон не получен автоматическим чтением страницы (24.12.2026)",
+  "не удалось открыть finreg.kz 24.12.2026 (вне разрешённой сети): проверка АРРФР — по gov.kz",
+  "подборка data/daily/weekly.json отмечает ошибку сбора BCC («доступ отклонён»); в этом запуске страницы BCC открыты напрямую"
  ],
  "events": [
+  {
+   "date": "2026-12-24",
+   "title": "С 01.01.2027 растут доплаты за стаж более 77 тыс. работников первичного звена здравоохранения (20–50% оклада)",
+   "type": "нейтрально",
+   "significance": "низкая",
+   "url": "https://primeminister.kz/ru/news/s-1-yanvarya-2027-goda-povyshaetsya-zarabotnaya-plata-bolee-77-tysyach-rabotnikov-pervichnogo-zvena-zdravoohraneniya-32253"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "НБРК и Народный банк Китая: создаются четыре рабочие группы; обсуждены расчёты в нацвалютах, своп и кредитование экономики китайскими банками в РК",
+   "type": "нейтрально",
+   "significance": "низкая",
+   "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/21046"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "С 24.12 на KASE торгуются облигации АБР на 20 млрд тенге, купон 13,95% годовых, до 18.05.2032",
+   "type": "нейтрально",
+   "significance": "низкая",
+   "url": "https://kase.kz/ru/information/news/show/1583327"
+  },
   {
    "date": "2026-12-23",
    "title": "«Халықтық құрылыс»: 53 млрд тенге на перинатальный центр на 200 коек в Карасайском районе Алматинской области",
@@ -816,41 +839,19 @@
    "type": "возможность",
    "significance": "средняя",
    "url": "https://qazinform.com/news/kazakhstan-launches-190-industrial-projects-worth-kzt16-trillion-in-2026-e41cd1"
-  },
-  {
-   "date": "2026-12-18",
-   "title": "«Халықтық құрылыс»: 19,6 млрд тенге на ЦРБ на 200 коек в г. Үшарал (область Жетісу)",
-   "type": "возможность",
-   "significance": "низкая",
-   "url": "https://primeminister.kz/ru/news/halyktyk-kurylys-196-mlrd-tenge-napravleno-na-stroitelstvo-bolnicy-so-stacionarom-v-gorode-usharal-32236"
-  },
-  {
-   "date": "2026-12-18",
-   "title": "Конаев (по данным СМИ): запущены завод минеральной воды Tengri Beverage (4,9 млрд тенге, 150 рабочих мест) и ещё два производства",
-   "type": "возможность",
-   "significance": "низкая",
-   "url": "https://standard.kz/ru/post/2026_12_v-konaeve-zapustili-neskolko-krupnyx-zavodov-168"
-  },
-  {
-   "date": "2026-12-17",
-   "title": "Минэнерго: ввод ~1,3 ГВт мощностей по итогам года, дефицит электроэнергии сокращён с 1,6 млрд до 300 млн кВт·ч; лимит «Тариф в обмен на инвестиции» — 963 млрд тенге",
-   "type": "возможность",
-   "significance": "средняя",
-   "url": "https://primeminister.kz/ru/news/sokrashchenie-deficita-elektroenergii-modernizaciya-tec-rost-investiciy-v-geologorazvedku-itogi-energetiki-kazahstana-32233"
   }
  ],
- "period": "последние опубликованные данные на 2026-12-23 (янв–ноя 2026; банковский сектор — на 01.12.2026, по данным АРРФР — на 01.11.2026)",
+ "period": "последние опубликованные данные на 2026-12-24 (янв–ноя 2026; банковский сектор — на 01.12.2026, по данным АРРФР — на 01.11.2026)",
  "verification": {
-  "verified": 78,
-  "mismatch": 3,
-  "not_found": 7,
+  "verified": 81,
+  "mismatch": 2,
+  "not_found": 8,
   "outdated": 1
  },
  "changes": [
-  "Новый показатель: Продовольственная инфляция, годовая = 6.9 % (ноябрь 2026)",
-  "Новый показатель: Транзит через Казахстан (транспортные средства) = 2.1 млн ед. (январь–ноябрь 2026)"
+  "Существенных изменений к прошлому периоду нет."
  ],
- "weekly_updated": "2026-12-23T09:09:26+05:00",
- "updated": "2026-12-23T09:09:26+05:00",
- "run_id": "20261223-090246-weekly"
+ "weekly_updated": "2026-12-24T09:11:36+05:00",
+ "updated": "2026-12-24T09:11:36+05:00",
+ "run_id": "20261224-090630-weekly"
 }
