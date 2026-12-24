@@ -1,6 +1,6 @@
 {
  "region": "Республика Казахстан",
- "through": "2026-12-23",
+ "through": "2026-12-24",
  "scope": "РК, кроме ленты акимата",
  "status": "Кандидаты для проверки, не инструкции",
  "errors": {
@@ -272,6 +272,82 @@
    },
    "previous": null,
    "delta": ""
+  },
+  {
+   "day": "2026-12-24",
+   "source": "НБРК",
+   "row": {
+    "name": "USD",
+    "period": "2026-12-24",
+    "value": 461.66,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "USD",
+    "period": "2026-12-23",
+    "value": 464.08,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.52%"
+  },
+  {
+   "day": "2026-12-24",
+   "source": "НБРК",
+   "row": {
+    "name": "EUR",
+    "period": "2026-12-24",
+    "value": 493.19,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "EUR",
+    "period": "2026-12-23",
+    "value": 496.52,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.67%"
+  },
+  {
+   "day": "2026-12-24",
+   "source": "НБРК",
+   "row": {
+    "name": "CNY",
+    "period": "2026-12-24",
+    "value": 68.88,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "CNY",
+    "period": "2026-12-23",
+    "value": 69.22,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.49%"
+  },
+  {
+   "day": "2026-12-24",
+   "source": "НБРК",
+   "row": {
+    "name": "RUB",
+    "period": "2026-12-24",
+    "value": 5.58,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "RUB",
+    "period": "2026-12-23",
+    "value": 5.61,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.53%"
   }
  ]
 }
