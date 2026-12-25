@@ -1,6 +1,6 @@
 {
  "region": "Республика Казахстан",
- "through": "2026-12-24",
+ "through": "2026-12-25",
  "scope": "РК, кроме ленты акимата",
  "status": "Кандидаты для проверки, не инструкции",
  "errors": {
@@ -348,6 +348,93 @@
     "url": "https://nationalbank.kz/rss/rates_all.xml"
    },
    "delta": "-0.53%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "USD",
+    "period": "2026-12-25",
+    "value": 459.23,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "USD",
+    "period": "2026-12-24",
+    "value": 461.66,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.53%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "EUR",
+    "period": "2026-12-25",
+    "value": 490.69,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "EUR",
+    "period": "2026-12-24",
+    "value": 493.19,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.51%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "CNY",
+    "period": "2026-12-25",
+    "value": 68.76,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "CNY",
+    "period": "2026-12-24",
+    "value": 68.88,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.17%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "RUB",
+    "period": "2026-12-25",
+    "value": 5.57,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "RUB",
+    "period": "2026-12-24",
+    "value": 5.58,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.18%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Для казахстанцев строится больше жилья",
+    "url": "https://stat.gov.kz/ru/news/v-kazakhstane-vvedeno-17-4-mln-kvadratnykh-metrov-zhilya-/",
+    "period": "2026-12-25"
+   },
+   "previous": null,
+   "delta": ""
   }
  ]
 }

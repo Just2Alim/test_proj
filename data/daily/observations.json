@@ -2,40 +2,40 @@
  "region": "Республика Казахстан",
  "sources": {
   "НБРК": {
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "rows": [
     {
      "name": "USD",
-     "period": "2026-12-24",
-     "value": 461.66,
+     "period": "2026-12-25",
+     "value": 459.23,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "EUR",
-     "period": "2026-12-24",
-     "value": 493.19,
+     "period": "2026-12-25",
+     "value": 490.69,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "CNY",
-     "period": "2026-12-24",
-     "value": 68.88,
+     "period": "2026-12-25",
+     "value": 68.76,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "RUB",
-     "period": "2026-12-24",
-     "value": 5.58,
+     "period": "2026-12-25",
+     "value": 5.57,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     }
    ]
   },
   "БНС": {
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "rows": [
     {
      "name": "Население",
@@ -61,8 +61,13 @@
    ]
   },
   "Новости БНС": {
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "rows": [
+    {
+     "name": "Для казахстанцев строится больше жилья",
+     "url": "https://stat.gov.kz/ru/news/v-kazakhstane-vvedeno-17-4-mln-kvadratnykh-metrov-zhilya-/",
+     "period": "2026-12-25"
+    },
     {
      "name": "Промышленное производство за январь-ноябрь 2026 года выросло на 4,1%",
      "url": "https://stat.gov.kz/ru/news/promyshlennoe-proizvodstvo-za-yanvar-noyabr-2026-goda-vyroslo-na-4-1/",
@@ -107,16 +112,11 @@
      "name": "Казахстан вошел в десятку мировых лидеров по открытости статистических данных",
      "url": "https://stat.gov.kz/ru/news/kazakhstan-voshel-v-desyatku-mirovykh-liderov-po-otkrytosti-statisticheskikh-dannykh/",
      "period": "2026-12-09"
-    },
-    {
-     "name": "ЮНФПА представил глобальный доклад «Народонаселение мира – 2026»",
-     "url": "https://stat.gov.kz/ru/news/yunfpa-predstavil-globalnyy-doklad-narodonaselenie-mira-2026/",
-     "period": "2026-12-09"
     }
    ]
   },
   "Halyk": {
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "rows": [
     {
      "name": "Halyk · онлайн-кредит ИП · ГЭСВ",
@@ -468,12 +468,99 @@
     "url": "https://nationalbank.kz/rss/rates_all.xml"
    },
    "delta": "-0.53%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "USD",
+    "period": "2026-12-25",
+    "value": 459.23,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "USD",
+    "period": "2026-12-24",
+    "value": 461.66,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.53%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "EUR",
+    "period": "2026-12-25",
+    "value": 490.69,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "EUR",
+    "period": "2026-12-24",
+    "value": 493.19,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.51%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "CNY",
+    "period": "2026-12-25",
+    "value": 68.76,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "CNY",
+    "period": "2026-12-24",
+    "value": 68.88,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.17%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "НБРК",
+   "row": {
+    "name": "RUB",
+    "period": "2026-12-25",
+    "value": 5.57,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "RUB",
+    "period": "2026-12-24",
+    "value": 5.58,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.18%"
+  },
+  {
+   "day": "2026-12-25",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Для казахстанцев строится больше жилья",
+    "url": "https://stat.gov.kz/ru/news/v-kazakhstane-vvedeno-17-4-mln-kvadratnykh-metrov-zhilya-/",
+    "period": "2026-12-25"
+   },
+   "previous": null,
+   "delta": ""
   }
  ],
  "errors": {
   "BCC": "доступ отклонён"
  },
- "day": "2026-12-24",
- "checked_at": "2026-12-24T15:51+05:00",
+ "day": "2026-12-25",
+ "checked_at": "2026-12-25T13:19+05:00",
  "fallbacks": {}
 }
