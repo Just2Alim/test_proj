@@ -2,40 +2,40 @@
  "region": "Республика Казахстан",
  "sources": {
   "НБРК": {
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "rows": [
     {
      "name": "USD",
-     "period": "2026-12-25",
-     "value": 459.23,
+     "period": "2026-12-26",
+     "value": 456.73,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "EUR",
-     "period": "2026-12-25",
-     "value": 490.69,
+     "period": "2026-12-26",
+     "value": 488.52,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "CNY",
-     "period": "2026-12-25",
-     "value": 68.76,
+     "period": "2026-12-26",
+     "value": 68.36,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "RUB",
-     "period": "2026-12-25",
-     "value": 5.57,
+     "period": "2026-12-26",
+     "value": 5.56,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     }
    ]
   },
   "БНС": {
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "rows": [
     {
      "name": "Население",
@@ -61,8 +61,13 @@
    ]
   },
   "Новости БНС": {
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "rows": [
+    {
+     "name": "В Бюро провели правовое обучение по вопросам рассмотрения обращений граждан",
+     "url": "https://stat.gov.kz/ru/news/v-byuro-proveli-pravovoe-obuchenie-po-voprosam-rassmotreniya-obrashcheniy-grazhdan/",
+     "period": "2026-12-25"
+    },
     {
      "name": "Для казахстанцев строится больше жилья",
      "url": "https://stat.gov.kz/ru/news/v-kazakhstane-vvedeno-17-4-mln-kvadratnykh-metrov-zhilya-/",
@@ -107,16 +112,11 @@
      "name": "Как изменился Казахстан за 35 лет Независимости в цифрах",
      "url": "https://stat.gov.kz/ru/news/kak-izmenilsya-kazakhstan-za-35-let-nezavisimosti-v-tsifrakh/",
      "period": "2026-12-15"
-    },
-    {
-     "name": "Казахстан вошел в десятку мировых лидеров по открытости статистических данных",
-     "url": "https://stat.gov.kz/ru/news/kazakhstan-voshel-v-desyatku-mirovykh-liderov-po-otkrytosti-statisticheskikh-dannykh/",
-     "period": "2026-12-09"
     }
    ]
   },
   "Halyk": {
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "rows": [
     {
      "name": "Halyk · онлайн-кредит ИП · ГЭСВ",
@@ -555,12 +555,99 @@
    },
    "previous": null,
    "delta": ""
+  },
+  {
+   "day": "2026-12-26",
+   "source": "НБРК",
+   "row": {
+    "name": "USD",
+    "period": "2026-12-26",
+    "value": 456.73,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "USD",
+    "period": "2026-12-25",
+    "value": 459.23,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.54%"
+  },
+  {
+   "day": "2026-12-26",
+   "source": "НБРК",
+   "row": {
+    "name": "EUR",
+    "period": "2026-12-26",
+    "value": 488.52,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "EUR",
+    "period": "2026-12-25",
+    "value": 490.69,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.44%"
+  },
+  {
+   "day": "2026-12-26",
+   "source": "НБРК",
+   "row": {
+    "name": "CNY",
+    "period": "2026-12-26",
+    "value": 68.36,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "CNY",
+    "period": "2026-12-25",
+    "value": 68.76,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.58%"
+  },
+  {
+   "day": "2026-12-26",
+   "source": "НБРК",
+   "row": {
+    "name": "RUB",
+    "period": "2026-12-26",
+    "value": 5.56,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "RUB",
+    "period": "2026-12-25",
+    "value": 5.57,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.18%"
+  },
+  {
+   "day": "2026-12-26",
+   "source": "Новости БНС",
+   "row": {
+    "name": "В Бюро провели правовое обучение по вопросам рассмотрения обращений граждан",
+    "url": "https://stat.gov.kz/ru/news/v-byuro-proveli-pravovoe-obuchenie-po-voprosam-rassmotreniya-obrashcheniy-grazhdan/",
+    "period": "2026-12-25"
+   },
+   "previous": null,
+   "delta": ""
   }
  ],
  "errors": {
   "BCC": "доступ отклонён"
  },
- "day": "2026-12-25",
- "checked_at": "2026-12-25T15:59+05:00",
+ "day": "2026-12-26",
+ "checked_at": "2026-12-26T12:57+05:00",
  "fallbacks": {}
 }

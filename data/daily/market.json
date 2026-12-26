@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "registry": "https://www.gov.kz/org/ardfm/financial-organizations/24?lang=ru",
- "registry_checked": "2026-12-25",
+ "registry_checked": "2026-12-26",
  "categories": [
   "Ипотека",
   "Автокредиты",
@@ -30,7 +30,7 @@
    "name": "Alatau City Bank",
    "url": "https://alataucitybank.kz/ru",
    "legal": "АО \"Alatau City Bank\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Депозиты": {
      "title": "Депозиты",
@@ -50,7 +50,7 @@
      "rates": [
       "ГЭСВ от 0,1% до 17,8%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Отделения": {
      "title": "Отделения",
@@ -88,7 +88,7 @@
    "name": "Bereke Bank",
    "url": "https://berekebank.kz/ru",
    "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Ипотека": {
      "title": "Ипотека",
@@ -100,7 +100,7 @@
      "rates": [
       "ГЭСВ от 33,80% до 45,80%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Карты": {
      "title": "Карта рассрочки Alğa",
@@ -113,7 +113,7 @@
       "ГЭСВ от 26,49% до 28,49%",
       "ГЭСВ от 29,94% до 32,51%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Зарплатные проекты": {
      "title": "Зарплатный проект",
@@ -127,7 +127,7 @@
       "ГЭСВ - 15,40%",
       "ГЭСВ – 11,90%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "РКО": {
      "title": "Онлайн открытие счета для ТОО",
@@ -178,7 +178,7 @@
    "name": "ForteBank",
    "url": "https://bank.forte.kz/ru",
    "legal": "АО \"ForteBank\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Карты": {
      "title": "Карты Карты",
@@ -207,7 +207,7 @@
    "name": "KMF Банк",
    "url": "https://kmf.kz/",
    "legal": "АО \"KMF Банк\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Депозиты": {
      "title": "Депозиттер",
@@ -218,7 +218,7 @@
       "ЖТСМ 15,28%",
       "ЖТСМ 17,7%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Кредиты МСБ": {
      "title": "Кредиттер",
@@ -248,7 +248,7 @@
    "name": "Kaspi Bank",
    "url": "https://guide.kaspi.kz/client/ru",
    "legal": "АО \"Kaspi Bank\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Цифровые сервисы": {
      "title": "Мобильное приложение",
@@ -281,7 +281,7 @@
    "name": "Bank RBK",
    "url": "https://bankrbk.kz/ru",
    "legal": "АО \"Банк \"Bank RBK\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Карты": {
      "title": "Открыть карту",
@@ -293,7 +293,7 @@
      "rates": [
       "ГЭСВ 18.60%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     }
    },
    "status": "Каталог найден"
@@ -310,7 +310,7 @@
    "name": "KZI Bank",
    "url": "https://www.kzibank.kz/ru",
    "legal": "АО \"ДОЧЕРНИЙ БАНК \"КАЗАХСТАН-ЗИРААТ ИНТЕРНЕШНЛ БАНК\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Депозиты": {
      "title": "Депозиты",
@@ -356,7 +356,7 @@
    "name": "Заман-Банк",
    "url": "https://zamanbank.kz/",
    "legal": "АО \"Исламский банк \"Заман-Банк\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Депозиты": {
      "title": "Депозиттер",
@@ -371,16 +371,16 @@
      "url": "https://zamanbank.kz/news",
      "articles": [
       {
+       "name": "25.12.2026 2027 жылдан бастап Қазақстанда Бірыңғай қаржы омбудсманы қызметі жұмысын бастайды",
+       "url": "https://zamanbank.kz/news-inner/s-2027-goda-v-kazahstane-nachnet-rabotu-edinaya-sluzhba-finansovogo-ombudsmana"
+      },
+      {
        "name": "24.12.2026 Finkelisim.kz платформасында берешекті ұжымдық реттеуге қатысу өлшемшарттары кеңейтілді",
        "url": "https://zamanbank.kz/news-inner/rasshireny-kriterii-uchastiya-v-kollektivnom-uregulirovanii-zadolzhennosti-na-platforme-finkelisimkz"
       },
       {
        "name": "08.12.2026 Zaman Bank FinOtinish цифрлық платформасына қосылды",
        "url": "https://zamanbank.kz/news-inner/zaman-bank-podklyuchilsya-k-cifrovoj-platforme-finotinish"
-      },
-      {
-       "name": "23.11.2026 Күмәнді қоңырау: деректеріңіз алаяқтардың қолына түспегенін қалай тексеруге болады",
-       "url": "https://zamanbank.kz/news-inner/podozritelnyj-zvonok-kak-proverit-ne-popali-li-vashi-dannye-k-moshennikam"
       }
      ]
     }
@@ -399,7 +399,7 @@
    "name": "Halyk Bank",
    "url": "https://halykbank.kz/ru",
    "legal": "АО \"Народный Банк Казахстана\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Отделения": {
      "title": "Банк на карте",
@@ -411,7 +411,7 @@
      "rates": [
       "ГЭСВ от 28,70% до 45,89%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Ипотека": {
      "title": "Ипотека",
@@ -420,7 +420,7 @@
       "ГЭСВ от 7,24%",
       "ГЭСВ от 1,51% до 19,55%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Автокредиты": {
      "title": "Автокредит",
@@ -429,7 +429,7 @@
       "ГЭСВ от 4,10% до 7,50%",
       "ГЭСВ: от 13,75% до 14,50%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Депозиты": {
      "title": "Депозиты",
@@ -449,7 +449,7 @@
      "rates": [
       "ГЭСВ от 22,5%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Эквайринг": {
      "title": "Эквайринг",
@@ -488,7 +488,7 @@
    "name": "Нурбанк",
    "url": "https://nurbank.kz/ru/",
    "legal": "АО \"Нурбанк\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Карты": {
      "title": "Карта",
@@ -535,7 +535,7 @@
    "name": "Ситибанк Казахстан",
    "url": "https://www.citigroup.com/global/about-us/global-presence/kazakhstan",
    "legal": "АО \"Ситибанк Казахстан\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {},
    "status": "Нет распознанных ссылок"
   },
@@ -543,7 +543,7 @@
    "name": "ICBC Алматы",
    "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
    "legal": "АО \"Торгово-промышленный Банк Китая в Алматы\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Новости": {
      "title": "Новости",
@@ -569,7 +569,7 @@
    "name": "Шинхан Банк Казахстан",
    "url": "https://www.shinhan.kz/ru/",
    "legal": "АО \"Шинхан Банк Казахстан\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Депозиты": {
      "title": "Вклады",
@@ -601,7 +601,7 @@
      "rates": [
       "ГЭСВ от 20,0% до 35,0%"
      ],
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     "Новости": {
      "title": "Все новости",
@@ -628,7 +628,7 @@
    "name": "Банк Китая в Казахстане",
    "url": "https://www.bankofchina.com/kz/ru/",
    "legal": "АО ДБ \"Банк Китая в Казахстане\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Депозиты": {
      "title": "Депозиты и счета",
@@ -658,7 +658,7 @@
    "name": "ВТБ Казахстан",
    "url": "https://www.vtb-bank.kz/",
    "legal": "ДО АО \"Банк ВТБ (Казахстан)\"",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "links": {
     "Депозиты": {
      "title": "Депозитный калькулятор",
